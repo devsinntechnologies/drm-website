@@ -114,7 +114,7 @@ const ownerExamples: { label: string; title: string; text: string; screen: Snook
 export function OwnerExamples() {
   return <SectionShell tone="background">
     <SectionHeader label="For the club owner" title="At the end of the shift" description="Start with Todayâ€™s Sales and Active Orders. Then look into the bills, balances and costs behind your day." />
-    <div className="max-w-4xl mb-10"><SnookerScreenshot screen="dashboard" /></div>
+    <div className="max-w-4xl mx-auto mb-10"><SnookerScreenshot screen="dashboard" /></div>
     <ExampleTabs label="Owner examples" items={ownerExamples.map(item => ({ label: item.label, content: <>
       <div className={styles.panelIntro}>
         <div><h3>{item.title}</h3><p>{item.text}</p></div>
