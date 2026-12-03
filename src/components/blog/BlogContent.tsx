@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import GuideLesson from "@/components/snooker/GuideLesson";
 import type { ContentBlock, InlineLink } from "@/lib/blog/types";
 
 function linkifyParagraph(text: string, links: InlineLink[] = []) {
@@ -119,6 +120,9 @@ export default function BlogContent({
       />
 
       {blocks.map((block, index) => {
+        if (block.type === "lesson") {
+          return <GuideLesson key={block.lesson.id} lesson={block.lesson} />;
+        }
         if (block.type === "paragraphs") {
           const useIntroStyle = isFirstSection && index === 0;
 

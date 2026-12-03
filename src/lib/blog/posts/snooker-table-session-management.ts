@@ -20,6 +20,7 @@ export const snookerBlog2: BlogPost = {
     "Learn how to run snooker table sessions, from table status and start times to per-minute billing, minimum charges, reservations and multiple tables.",
   canonicalPath: "/blog/snooker-table-session-management",
   content: [
+    { type: "link-list", items: [{ href: "/blog/snooker-quick-start-guide#start-session", label: "Cashier training: start a table session with the Quick Start Guide" }] },
     {
       type: "paragraphs",
       paragraphs: [

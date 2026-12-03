@@ -10,6 +10,7 @@ import { retailBlog4 } from "./posts/how-to-choose-retail-pos-software";
 import { snookerBlog1 } from "./posts/what-is-snooker-club-management-software";
 import { snookerBlog2 } from "./posts/snooker-table-session-management";
 import { snookerBlog3 } from "./posts/snooker-club-sales-expense-tracking";
+import { snookerQuickStart } from "./posts/snooker-quick-start-guide";
 import type { FaqItem } from "@/lib/seo";
 
 /** Published posts only. Add new approved posts here. */
@@ -25,6 +26,7 @@ export const blogPosts: BlogPost[] = [
   snookerBlog1,
   snookerBlog2,
   snookerBlog3,
+  snookerQuickStart,
 ];
 
 export function getAllPosts(): BlogPost[] {
@@ -60,6 +62,8 @@ export function formatBlogDate(iso: string): string {
 
 function blockPlainText(block: ContentBlock): string {
   switch (block.type) {
+    case "lesson":
+      return [block.lesson.title, ...block.lesson.instructions, block.lesson.outcome, block.lesson.note].filter(Boolean).join(" ");
     case "paragraphs":
       return block.paragraphs.join(" ");
     case "heading":

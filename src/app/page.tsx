@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
+import SnookerFeature from "@/components/home/SnookerFeature";
 import AwardBannerSection from "@/components/home/AwardBannerSection";
 import AllIndustriesSection from "@/components/home/AllIndustriesSection";
 import HomeAiSection from "@/components/home/HomeAiSection";
@@ -26,6 +27,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       <HeroSection />
+      <SnookerFeature />
       <HomeCapabilitiesSection />
       <section className="py-10 md:py-14 bg-background border-b border-surface-border">
         <div className="max-w-5xl mx-auto px-6 lg:px-12">

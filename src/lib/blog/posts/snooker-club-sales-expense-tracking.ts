@@ -20,6 +20,7 @@ export const snookerBlog3: BlogPost = {
     "See how snooker clubs track table revenue, food and drink sales, credit, expenses and daily cash with POS and business management software.",
   canonicalPath: "/blog/snooker-club-sales-expense-tracking",
   content: [
+    { type: "link-list", items: [{ href: "/blog/snooker-quick-start-guide#review-sales", label: "Cashier training: review sales with the Quick Start Guide" }] },
     {
       type: "paragraphs",
       paragraphs: [

@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import PageHero from "@/components/common/PageHero";
+import { SnookerHero, GameWalkthrough, ClubCounterExamples, OwnerExamples } from "./SnookerWalkthrough";
 import SectionShell from "@/components/common/SectionShell";
 import SectionHeader from "@/components/common/SectionHeader";
 import SiteCTA from "@/components/common/SiteCTA";
@@ -95,11 +95,10 @@ const FLOW = [
 export default function SnookerPageContent() {
   return (
     <div className="min-h-screen bg-background">
-      <PageHero
-        label="Snooker POS"
-        title="Snooker Club Software for Table Sessions & Billing"
-        description="Move from table selection to game type, session, bill and receipt. Review Single Game, Double Game and timed Century billing for your club configuration."
-      />
+      <SnookerHero />
+      <GameWalkthrough />
+      <ClubCounterExamples />
+      <OwnerExamples />
 
       <JsonLd data={faqJsonLd(snookerFaqs)} />
       <SectionCopy label="Overview" title="What Is Snooker Club Management Software?">
@@ -143,6 +142,8 @@ export default function SnookerPageContent() {
       </SectionShell>
 
       <SectionShell tone="background">
+        <details data-no-tilt>
+          <summary className="cursor-pointer text-xl font-semibold text-foreground mb-6">Explore all club billing and management modules</summary>
         <SectionHeader
           align="center"
           label="Club workflows"
@@ -168,6 +169,7 @@ export default function SnookerPageContent() {
             </motion.article>
           ))}
         </div>
+        </details>
       </SectionShell>
 
       <SectionShell>
@@ -225,7 +227,7 @@ export default function SnookerPageContent() {
       <SiteCTA
         title="Review DigiNizam for Your Snooker Club"
         description="Book a demo to review table selection, session billing and receipts for your club. Pricing is discussed after the demo, once requirements are understood."
-        primaryCtaLabel="Book a Demo"
+        primaryCtaLabel="Book a Snooker Demo"
       />
     </div>
   );

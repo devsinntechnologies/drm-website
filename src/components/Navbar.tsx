@@ -27,6 +27,7 @@ const industries: { href: string; label: string }[] = [
   { href: "/products/retail", label: "Retail Store" },
   { href: "/products/pharmacy", label: "Pharmacy" },
   { href: "/products/restaurant", label: "Restaurant" },
+  { href: "/products/snooker", label: "Snooker Clubs" },
   { href: "/products/apparel", label: "Boutique" },
   { href: "/products/salon", label: "Salon / SPA" },
   { href: "/products/bakery", label: "Bakery POS" },
@@ -39,7 +40,6 @@ const industries: { href: string; label: string }[] = [
   { href: "/products/manufacturing", label: "Manufacturing" },
   { href: "/products/automobile", label: "Auto Parts" },
   { href: "/products/books", label: "Book Store" },
-  { href: "/products/snooker", label: "Snooker POS" },
   { href: "/products/distribution", label: "Distribution" },
 ];
 
