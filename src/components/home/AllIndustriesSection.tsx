@@ -8,6 +8,7 @@ import SectionHeader from "@/components/common/SectionHeader";
 
 export default function AllIndustriesSection() {
   const industries = [
+    { name: "Snooker POS", icon: "/snooker.svg", href: "/products/snooker" },
     { name: "Retail Store", icon: "/retailstore.png", href: "/products/retail" },
     { name: "Pharmacy", icon: "/pharmacy.png", href: "/products/pharmacy" },
     { name: "Restaurant", icon: "/fastfood.png", href: "/products/restaurant" },
@@ -23,7 +24,6 @@ export default function AllIndustriesSection() {
     { name: "Manufacturing", icon: "/manufactoring.png", href: "/products/manufacturing" },
     { name: "Auto Parts", icon: "/AutoParts.png", href: "/products/automobile" },
     { name: "Book Store", icon: "/bookstore.png", href: "/products/books" },
-    { name: "Snooker POS", icon: "/snooker.svg", href: "/products/snooker" },
   ];
 
   return (
