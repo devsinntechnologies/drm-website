@@ -38,12 +38,14 @@ export const snookerScreens = {
     fullFile: "original/settlement", fullWidth: 1917, fullHeight: 993,
     alt: "Complete order payment choices: Cash, Card, Bank transfer, JazzCash, Easypaisa and Credit / Udhar; Cash is selected",
     caption: "Complete order: select a payment method, then select Complete. Cash is selected in this capture.",
+    mobile: [{ file: "settlement-mobile", width: 1030, height: 875, alt: "Cash selected with payment choices and the Complete button" }],
   },
   receipt: {
     file: "receipt", width: 1917, height: 992,
     fullFile: "original/receipt", fullWidth: 1917, fullHeight: 992,
     alt: "Completed snooker order modal showing its generated invoice preview",
     caption: "After completion, the generated invoice appears in the Complete Order screen.",
+    mobile: [{ file: "receipt-mobile", width: 872, height: 850, alt: "Completed order with its generated invoice preview" }],
   },
   receiptDetail: {
     file: "receipt-detail", width: 645, height: 635,
@@ -136,6 +138,7 @@ export const snookerScreens = {
     fullFile: "original/parking", fullWidth: 1917, fullHeight: 992,
     alt: "Parking screen with free parking slip preview, Quantity field and Print Tickets button",
     caption: "Optional parking facility: set Quantity and choose Print Tickets for blank, free parking slips. No parking sale is recorded.",
+    mobile: [{ file: "parking", width: 614, height: 278, alt: "Free parking slips with a Quantity field and Print Tickets button" }],
   },
   login: {
     file: "login", width: 608, height: 445,
