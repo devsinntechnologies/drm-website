@@ -1,3 +1,5 @@
+import type { GuideLessonData } from "@/lib/snooker-media";
+
 export type BlogCategory = "Restaurant POS" | "Inventory" | "POS Pricing" | "Retail POS" | "Snooker Club Software";
 
 export type InlineLink = {
@@ -6,6 +8,7 @@ export type InlineLink = {
 };
 
 export type ContentBlock =
+  | { type: "lesson"; lesson: GuideLessonData }
   | { type: "paragraphs"; paragraphs: string[]; links?: InlineLink[] }
   | { type: "heading"; level: 2 | 3; text: string; id?: string }
   | { type: "jump-links"; title: string; items: InlineLink[] }

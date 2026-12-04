@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BlogContent from "@/components/blog/BlogContent";
+import SnookerScreenshot from "@/components/snooker/SnookerScreenshot";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   blogBreadcrumbJsonLd,
@@ -67,9 +68,10 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const faqItems = getPostFaqItems(post);
+  const isQuickStart = post.slug === "snooker-quick-start-guide";
 
   return (
-    <div className="min-h-screen bg-surface text-foreground py-4 md:py-6 relative overflow-hidden">
+    <div className={`min-h-screen bg-surface text-foreground relative overflow-hidden ${isQuickStart ? "pt-10 md:pt-12 pb-6" : "py-4 md:py-6"}`}>
       <JsonLd data={blogPostingJsonLd(post, SITE_URL)} />
       <JsonLd data={blogBreadcrumbJsonLd(post, SITE_URL)} />
       {faqItems.length > 0 ? <JsonLd data={faqJsonLd(faqItems)} /> : null}
@@ -163,7 +165,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
         </div>
 
-        <div className="relative w-full aspect-[1200/630] rounded-2xl overflow-hidden mb-4 md:mb-4 shadow-lg border border-surface-border bg-surface p-1">
+        {isQuickStart ? <div className="mb-6"><SnookerScreenshot screen="session" eager /></div> : <div className="relative w-full aspect-[1200/630] rounded-2xl overflow-hidden mb-4 md:mb-4 shadow-lg border border-surface-border bg-surface p-1">
           <div className="relative w-full h-full rounded-xl overflow-hidden">
             <Image
               src={post.featuredImage}
@@ -174,8 +176,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               sizes="(max-width: 896px) 100vw, 896px"
             />
           </div>
-        </div>
-
+        </div>}
         <BlogContent blocks={post.content} />
       </article>
     </div>

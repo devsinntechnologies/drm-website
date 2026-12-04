@@ -20,6 +20,7 @@ export const snookerBlog1: BlogPost = {
     "Learn what snooker club management software does, how it replaces registers and spreadsheets, and what to check before choosing a system for your club.",
   canonicalPath: "/blog/what-is-snooker-club-management-software",
   content: [
+    { type: "link-list", items: [{ href: "/blog/snooker-quick-start-guide", label: "Cashier training: open the Snooker Quick Start Guide" }] },
     {
       type: "paragraphs",
       paragraphs: [
