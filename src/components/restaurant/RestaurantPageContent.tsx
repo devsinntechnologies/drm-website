@@ -5,7 +5,12 @@ import PageHero from "@/components/common/PageHero";
 import SectionShell from "@/components/common/SectionShell";
 import SectionHeader from "@/components/common/SectionHeader";
 import SiteCTA from "@/components/common/SiteCTA";
-import ProductClientele from "@/components/common/ProductClientele";
+import StickyDemoBar from "@/components/common/StickyDemoBar";
+import Button from "@/components/ui/Button";
+import { FaWhatsapp } from "react-icons/fa";
+import { demoHref, whatsappUrl } from "@/lib/contact";
+import { PRICE_SHORT, PRICE_SUMMARY } from "@/lib/pricing";
+import PricingCards from "@/components/pricing/PricingCards";
 import ProductCertificates from "@/components/common/ProductCertificates";
 import SeoFaq from "@/components/seo/SeoFaq";
 import JsonLd from "@/components/seo/JsonLd";
@@ -78,12 +83,34 @@ export default function RestaurantPageContent() {
         label="Restaurant management"
         title="Restaurant POS Software for Orders, Billing & Daily Operations"
         description="Keep restaurant orders, kitchen information and billing connected. Review stock, reports and the devices and connectivity needed for your restaurant setup."
-      />
+      >
+        <div className="mt-7 w-full flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Button href={demoHref("restaurant")} size="lg" className="w-full sm:w-auto">
+            Book a Restaurant Demo
+          </Button>
+          <Button href={whatsappUrl("restaurant")} variant="secondary" size="lg" className="w-full sm:w-auto" data-track="hero">
+            <FaWhatsapp className="w-4 h-4 text-[#25D366]" />
+            WhatsApp us
+          </Button>
+        </div>
+        <p className="mt-4 text-sm text-foreground">
+          <a href="#pricing" className="font-semibold hover:underline">Single branch: {PRICE_SHORT}</a>
+          <span className="text-muted"> · software only, support included</span>
+        </p>
+      </PageHero>
 
       <section className="pb-12 md:pb-16 bg-background border-b border-surface-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="relative w-full h-[280px] sm:h-[420px] rounded-2xl overflow-hidden border border-surface-border">
-            <video autoPlay loop muted playsInline className="h-full w-full object-cover">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster="/restaurant-hero-poster.jpg"
+              className="h-full w-full object-cover"
+            >
               <source src="/restaurant-hero.mp4" type="video/mp4" />
             </video>
           </div>
@@ -197,7 +224,7 @@ export default function RestaurantPageContent() {
           Restaurants and food-service outlets that need connected order, billing, stock and
           reporting records can review DigiNizam in a demo. Confirm the kitchen workflow, number
           of locations and connectivity needed for the selected configuration.{" "}
-          <Link href="/demo" className={linkClass}>
+          <Link href={demoHref("restaurant")} className={linkClass}>
             Book a demo
           </Link>{" "}
           to see the live workflow, or{" "}
@@ -237,11 +264,17 @@ export default function RestaurantPageContent() {
         <p>
           See{" "}
           <Link href="/pricing" className={linkClass}>
-            how DigiNizam pricing is agreed
-          </Link>{" "}
-          after the demo and requirements discussion.
+            DigiNizam pricing
+          </Link>
+          : {PRICE_SUMMARY}.
         </p>
       </SectionCopy>
+
+      <PricingCards
+        type="restaurant"
+        title="Restaurant POS pricing"
+        description="One fixed monthly price for a single restaurant. More branches or custom needs get a custom price."
+      />
 
       <SeoFaq
         label="Restaurant POS"
@@ -252,11 +285,16 @@ export default function RestaurantPageContent() {
 
       <SiteCTA
         title="Review DigiNizam for Your Restaurant"
-        description="Book a demo to review orders, kitchen workflow, billing, stock and reports. Pricing is discussed after the demo, once requirements are understood."
+        description={`Book a demo to review orders, kitchen workflow, billing, stock and reports. Pricing: ${PRICE_SUMMARY}.`}
         primaryCtaLabel="Book a Demo"
+        primaryHref={demoHref("restaurant")}
       />
-      <ProductClientele bgLight={true} />
       <ProductCertificates bgLight={false} />
+      <StickyDemoBar
+        type="restaurant"
+        title="Orders, kitchen and billing in one system"
+        subtitle={`${PRICE_SHORT} for one branch · Free demo`}
+      />
     </div>
   );
 }

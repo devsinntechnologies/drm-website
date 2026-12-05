@@ -8,6 +8,7 @@ import IndustryContextLinks from "@/components/common/IndustryContextLinks";
 import SeoFaq from "@/components/seo/SeoFaq";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqJsonLd, type FaqItem } from "@/lib/seo";
+import { PRICE_SUMMARY } from "@/lib/pricing";
 
 const supermarketFaqs: FaqItem[] = [
   {
@@ -128,7 +129,7 @@ export default function SupermarketPageContent() {
         cta={{
           title: "Review DigiNizam for Your Supermarket",
           description:
-            "Book a demo to review grocery checkout, product records, purchasing and reports. Pricing is discussed after the demo, once requirements are understood.",
+            `Book a demo to review grocery checkout, product records, purchasing and reports. Pricing: ${PRICE_SUMMARY}.`,
           primaryCtaLabel: "Book a Demo",
         }}
       />

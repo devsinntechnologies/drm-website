@@ -1,18 +1,20 @@
 import { FiCheckCircle, FiMail, FiPhone, FiClock } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import Button from "@/components/ui/Button";
 import SectionShell from "@/components/common/SectionShell";
-import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
+import DemoLeadConversion from "@/components/demo/DemoLeadConversion";
+import { PHONE_DISPLAY, PHONE_TEL, whatsappUrl } from "@/lib/contact";
 
 const nextSteps = [
   {
     icon: FiMail,
     title: "We received your request",
-    desc: "Your demo booking was sent to our team. You’ll get a confirmation on the email you provided.",
+    desc: "Your demo request reached our team with the details you entered.",
   },
   {
     icon: FiPhone,
     title: "We’ll call or WhatsApp you",
-    desc: "We’ll contact you using the phone number or email address you provide.",
+    desc: "We’ll contact you on the phone / WhatsApp number you gave to fix a time.",
   },
   {
     icon: FiClock,
@@ -24,6 +26,7 @@ const nextSteps = [
 export default function ThankYouContent() {
   return (
     <SectionShell tone="background" glow divider={false} className="min-h-[70vh] flex items-center">
+      <DemoLeadConversion />
       <div className="max-w-2xl mx-auto text-center">
         <div className="mx-auto mb-6 w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
           <FiCheckCircle className="w-8 h-8" />
@@ -37,6 +40,15 @@ export default function ThankYouContent() {
           reach out to confirm a time that works for you.
         </p>
 
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Button href={whatsappUrl()} variant="primary" size="lg" data-track="thank-you">
+            <FaWhatsapp className="w-4 h-4" />
+            Chat on WhatsApp now
+          </Button>
+          <Button href={`tel:${PHONE_TEL}`} variant="secondary" size="lg" data-track="thank-you">
+            Call {PHONE_DISPLAY}
+          </Button>
+        </div>
         <ul className="mt-10 space-y-3 text-left">
           {nextSteps.map((step) => {
             const Icon = step.icon;
@@ -57,14 +69,6 @@ export default function ThankYouContent() {
           })}
         </ul>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Button href="/" variant="primary" size="lg">
-            Back to home
-          </Button>
-          <Button href={`tel:${PHONE_TEL}`} variant="secondary" size="lg">
-            Call {PHONE_DISPLAY}
-          </Button>
-        </div>
       </div>
     </SectionShell>
   );

@@ -55,15 +55,19 @@ export default function Button({
     .join(" ");
 
   if (href) {
+    // Links keep data-* attributes (e.g. data-track for click tracking).
+    const dataAttrs = Object.fromEntries(
+      Object.entries(props).filter(([key]) => key.startsWith("data-")),
+    );
     if (isExternalHref(href)) {
       return (
-        <a href={href} className={classes} aria-disabled={disabled || undefined}>
+        <a href={href} className={classes} aria-disabled={disabled || undefined} {...dataAttrs}>
           {children}
         </a>
       );
     }
     return (
-      <Link href={href} className={classes} aria-disabled={disabled || undefined}>
+      <Link href={href} className={classes} aria-disabled={disabled || undefined} {...dataAttrs}>
         {children}
       </Link>
     );

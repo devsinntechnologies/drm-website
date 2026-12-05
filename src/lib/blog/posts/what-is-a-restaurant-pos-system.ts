@@ -137,13 +137,13 @@ export const blog1: BlogPost = {
     {
       type: "cta",
       title: "See how DigiNizam fits your restaurant",
-      body: "Explore DigiNizam restaurant management software, then book a demo to walk through your menu, order flow, billing and reporting requirements. DigiNizam does not offer online payment integration. If you want to proceed after the demo, we’ll discuss your setup and agree on pricing based on your requirements.",
+      body: "Explore DigiNizam restaurant management software, then book a demo to walk through your menu, order flow, billing and reporting requirements. DigiNizam does not offer online payment integration. One restaurant branch costs Rs 10,000 per month; more branches or custom needs get a custom price, as shown on the DigiNizam pricing page.",
       buttonLabel: "Book a demo",
       href: "/demo",
       links: [
         { href: "/products/restaurant", label: "DigiNizam restaurant management software" },
         { href: "/demo", label: "book a demo" },
-        { href: "/pricing", label: "agree on pricing based on your requirements" },
+        { href: "/pricing", label: "DigiNizam pricing page" },
       ],
     },
   ],

@@ -9,6 +9,8 @@ import FloatingWidgets from "@/components/FloatingWidgets";
 import CardTilt from "@/components/common/CardTilt";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL, organizationJsonLd } from "@/lib/seo";
+import AdTracking from "@/components/analytics/AdTracking";
+import { GA_ID, GOOGLE_ADS_ID, META_PIXEL_ID } from "@/lib/tracking";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -74,18 +76,35 @@ export default function RootLayout({
       className={`${poppins.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col m-0 p-0 overflow-x-hidden bg-background text-foreground">
-        {/* Analytics load after the page is idle so they don't delay first render on mobile. */}
+        {/*
+          Ad and analytics tags load right after hydration (not at idle) so a visitor
+          who taps WhatsApp or the demo button within the first seconds is still
+          counted and the ad click id (gclid / fbclid) is stored. They never block
+          first render. Google Ads and the Meta Pixel only load when their IDs are set.
+        */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-4WD5FEECW3"
-          strategy="lazyOnload"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+          strategy="afterInteractive"
         />
-        <Script id="ga-init" strategy="lazyOnload">
+        <Script id="ga-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 
-gtag('config', 'G-4WD5FEECW3');`}
+gtag('config', '${GA_ID}');${GOOGLE_ADS_ID ? `\ngtag('config', '${GOOGLE_ADS_ID}');` : ""}`}
         </Script>
+        {META_PIXEL_ID ? (
+          <Script id="meta-pixel" strategy="afterInteractive">
+            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '${META_PIXEL_ID}');
+fbq('track', 'PageView');`}
+          </Script>
+        ) : null}
+        <AdTracking />
         <Script id="clarity-init" strategy="lazyOnload">
           {`(function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};

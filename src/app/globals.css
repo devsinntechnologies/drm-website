@@ -570,3 +570,16 @@ h3:not(.uppercase) {
 .tilt-card.is-tilting:not(.tilt-card--no-glare)::after {
   opacity: 1;
 }
+
+/* Lift the floating WhatsApp/contact buttons above the sticky demo bar while it shows. */
+.floating-widgets {
+  transition: bottom 0.3s ease;
+}
+body[data-sticky-bar="1"] .floating-widgets {
+  bottom: 9.5rem;
+}
+@media (min-width: 640px) {
+  body[data-sticky-bar="1"] .floating-widgets {
+    bottom: 6.5rem;
+  }
+}

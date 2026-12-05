@@ -12,6 +12,7 @@ import IndustryContextLinks from "@/components/common/IndustryContextLinks";
 import SeoFaq from "@/components/seo/SeoFaq";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqJsonLd, type FaqItem } from "@/lib/seo";
+import { PRICE_SUMMARY } from "@/lib/pricing";
 
 const autoFaqs: FaqItem[] = [
   {
@@ -277,7 +278,7 @@ export default function AutomobilePageContent() {
       {/* 5. Our Clientele Section - Background: bg-surface */}
       <ProductCTA
         title="Review DigiNizam for Your Auto Parts Store"
-        description="Book a demo to review parts billing, catalogue records, purchasing and reports. Pricing is discussed after the demo, once requirements are understood."
+        description={`Book a demo to review parts billing, catalogue records, purchasing and reports. Pricing: ${PRICE_SUMMARY}.`}
         primaryCtaLabel="Book a Demo"
       />
 

@@ -7,10 +7,17 @@ export default function SiteCTA({
   title = "Book a Demo",
   description = "Book a free demo and see how DigiNizam POS software streamlines billing, inventory, and operations for your business.",
   primaryCtaLabel = "Get free demo",
+  primaryHref = "/demo",
+  secondaryHref = "/contact",
+  secondaryLabel = "Contact us",
 }: {
   title?: string;
   description?: string;
   primaryCtaLabel?: string;
+  primaryHref?: string;
+  /** e.g. a WhatsApp link on ad landing pages */
+  secondaryHref?: string;
+  secondaryLabel?: string;
 }) {
   return (
     <section className="py-12 md:py-16 bg-navy text-white relative overflow-hidden">
@@ -24,16 +31,17 @@ export default function SiteCTA({
         </h2>
         <p className="type-body text-white/70 max-w-xl mx-auto mb-7">{description}</p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Button href="/demo" variant="primary" size="lg">
+          <Button href={primaryHref} variant="primary" size="lg">
             {primaryCtaLabel}
           </Button>
           <Button
-            href="/contact"
+            href={secondaryHref}
             variant="secondary"
+            data-track="site-cta"
             size="lg"
             className="!bg-transparent !text-white !border-white/25 hover:!border-primary hover:!bg-primary/10"
           >
-            Contact us
+            {secondaryLabel}
           </Button>
         </div>
       </div>

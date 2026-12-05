@@ -40,7 +40,7 @@ export default function HomePage() {
             <article className="rounded-2xl border border-surface-border bg-surface p-5 md:col-span-2">
               <h3 className="text-lg font-bold text-foreground mb-2">What is DigiNizam?</h3>
               <p className="text-muted text-sm leading-relaxed">
-                DigiNizam is POS and business management software that connects billing, inventory, purchasing and reports in one configured platform. It offers industry configurations for retail stores, restaurants, pharmacies, snooker clubs and other businesses, serves customers globally through an English-language offering and provides 24/7 support. The team is based in Lahore, Pakistan, and pricing is agreed after a demo and requirements review.
+                DigiNizam is POS and business management software that connects billing, inventory, purchasing and reports in one configured platform. It offers industry configurations for retail stores, restaurants, pharmacies, snooker clubs and other businesses, serves customers globally through an English-language offering and provides 24/7 support. The team is based in Lahore, Pakistan. A single branch costs Rs 10,000 per month, and larger setups get a custom price.
               </p>
             </article>
             <article className="rounded-2xl border border-surface-border bg-surface p-5">
@@ -85,7 +85,7 @@ export default function HomePage() {
           { href: "/products/restaurant", label: "restaurant POS software" },
           { href: "/industries", label: "industry solutions" },
           { href: "/features", label: "POS & inventory management features" },
-          { href: "/pricing", label: "Discuss POS software pricing" },
+          { href: "/pricing", label: "POS software pricing" },
           { href: "/demo", label: "book a POS software demo" },
         ]}
       />

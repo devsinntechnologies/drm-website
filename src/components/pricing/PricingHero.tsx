@@ -7,7 +7,7 @@ export default function PricingHero() {
     <PageHero
       label="POS software pricing"
       title="POS Software Pricing"
-      description="Book a DigiNizam demo first. If you want to proceed, discuss your requirements with our team and agree on pricing for your business."
+      description="Rs 10,000 per month for a single branch, with maintenance and support included. More branches or custom needs get a custom price."
     />
   );
 }

@@ -5,27 +5,27 @@ import SectionHeader from "@/components/common/SectionHeader";
 const sections = [
   {
     "title": "What Is Included",
-    "body": "Confirm the software modules, terminals, support and setup services included in your agreement before proceeding.",
+    "body": "The Single Branch plan includes 1 branch, 2 staff accounts, multiple tables, products, and maintenance and support. It covers software only; hardware is not included.",
     "href": "/features",
     "linkLabel": "POS and inventory features"
   },
   {
     "title": "What Affects POS Software Cost",
-    "body": "The required modules, locations, terminals, inventory workflows and setup needs affect the configuration and quote."
+    "body": "The Single Branch plan has a fixed monthly price. Custom prices depend on branches, staff accounts, modules, terminals, inventory workflows and setup needs."
   },
   {
     "title": "Software vs Hardware",
-    "body": "Confirm hardware separately from software. Ask whether terminals, receipt printers, scanners or other devices are included in your specific quote."
+    "body": "DigiNizam prices cover software only. Hardware such as PCs, terminals, receipt printers and scanners is not included; ask the team which devices are compatible."
   },
   {
     "title": "Multi-Location Considerations",
-    "body": "For more than one outlet, review branch access, stock locations, reporting and synchronization requirements with the team."
+    "body": "More than one branch moves to a custom price. Review branch access, stock locations, reporting and synchronization requirements with the team."
   },
   {
     "title": "How Pricing Is Confirmed",
-    "body": "Book a demo first. If you want to proceed, discuss your requirements and agree on pricing. DigiNizam uses month-end invoices; confirm the exact terms in your agreement.",
+    "body": "Book a free demo first. Single-branch businesses can start on the fixed monthly plan; larger setups agree on a custom price. DigiNizam uses month-end invoices; confirm the exact terms in your agreement.",
     "href": "/demo",
-    "linkLabel": "Book a Demo to Discuss Pricing"
+    "linkLabel": "Book a free demo"
   }
 ];
 
@@ -35,8 +35,8 @@ export default function PricingSeoSections() {
       <SectionHeader
         align="center"
         label="How pricing works"
-        title="Discuss Pricing After Your Demo"
-        description="DigiNizam does not currently have fixed published pricing. Start with a demo, then discuss your requirements and agree on pricing if you want to proceed."
+        title="What You Pay For"
+        description="Rs 10,000 per month for a single branch, or a custom price for larger setups. Start with a free demo either way."
       />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
         {sections.map((section) => (
