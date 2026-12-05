@@ -222,7 +222,7 @@ export const snookerBlog2: BlogPost = {
     {
       type: "cta",
       title: "Run your tables on one screen",
-      body: "Bring your table list, your current rates and your pause and minimum rules to a DigiNizam demo. The team will set up a sample evening so you can see sessions, timers, reservations and receipts working together. Pricing is agreed after the demo once your requirements are clear.",
+      body: "Bring your table list, your current rates and your pause and minimum rules to a DigiNizam demo. The team will set up a sample evening so you can see sessions, timers, reservations and receipts working together. A single club costs Rs 10,000 per month; more branches get a custom price.",
       links: [{ href: "/demo", label: "DigiNizam demo" }],
       buttonLabel: "Book a demo",
       href: "/demo",

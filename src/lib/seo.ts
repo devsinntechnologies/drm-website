@@ -76,7 +76,8 @@ const SAME_AS = [
 /**
  * Site-wide entity graph. Only facts shown on the site are included:
  * office city (Contact page), phone/email (Contact page) and the
- * English-language global offering (About page). No ratings, prices, offers or
+ * English-language global offering (About page) and the published Single
+ * Branch price (Pricing page, src/lib/pricing.ts). No ratings or
  * support hours (the Contact page hours and the 24/7 support claim still need
  * owner reconciliation).
  */
@@ -130,6 +131,19 @@ export const organizationJsonLd = {
         "POS and business management software that connects billing, inventory, purchasing, sales and reports for retail, restaurants and other growing businesses.",
       image: `${SITE_URL}/dn-mark.png`,
       publisher: { "@id": ORGANIZATION_ID },
+      offers: {
+        "@type": "Offer",
+        name: "Single Branch",
+        description: "Software only (hardware not included): 1 branch, 2 staff accounts, multiple tables, products, and maintenance and support.",
+        url: `${SITE_URL}/pricing`,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: 10000,
+          priceCurrency: "PKR",
+          unitCode: "MON",
+          referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+        },
+      },
     },
   ],
 };

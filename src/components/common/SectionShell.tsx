@@ -14,12 +14,14 @@ export default function SectionShell({
   className = "",
   glow = false,
   divider = true,
+  id,
 }: {
   children: React.ReactNode;
   tone?: SectionTone;
   className?: string;
   glow?: boolean;
   divider?: boolean;
+  id?: string;
 }) {
   const edgeClass =
     divider && tone !== "navy"
@@ -30,6 +32,7 @@ export default function SectionShell({
 
   return (
     <section
+      id={id}
       className={`py-12 md:py-16 relative overflow-hidden ${toneClasses[tone]} ${edgeClass} ${className}`}
     >
       {glow && (

@@ -90,7 +90,7 @@ export const blog3: BlogPost = {
     {
       type: "cta",
       title: "Discuss your restaurant with DigiNizam",
-      body: "DigiNizam serves customers globally and provides its offering in English with 24/7 support. Book a demo, review the restaurant setup, then discuss requirements and agree on pricing if you want to proceed. Online payment integration is not available.",
+      body: "DigiNizam serves customers globally and provides its offering in English with 24/7 support. Book a demo and review the restaurant setup. One branch costs Rs 10,000 per month; for larger setups, agree on pricing after the demo. Online payment integration is not available.",
       links: [
         { href: "/demo", label: "Book a demo" },
         { href: "/products/restaurant", label: "restaurant setup" },

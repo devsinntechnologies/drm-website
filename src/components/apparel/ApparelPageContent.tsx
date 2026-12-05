@@ -11,6 +11,7 @@ import SectionCopy from "@/components/common/SectionCopy";
 import IndustryContextLinks from "@/components/common/IndustryContextLinks";
 import SeoFaq from "@/components/seo/SeoFaq";
 import type { FaqItem } from "@/lib/seo";
+import { PRICE_SUMMARY } from "@/lib/pricing";
 
 const apparelFaqs: FaqItem[] = [
   {
@@ -247,7 +248,7 @@ export default function ApparelPageContent() {
       {/* 5. Our Clientele Section - Background: bg-surface */}
       <ProductCTA
         title="Review DigiNizam for Your Clothing Store"
-        description="Book a demo to review clothing store billing, catalogue requirements, purchases and stock. Pricing is discussed after the demo, once requirements are understood."
+        description={`Book a demo to review clothing store billing, catalogue requirements, purchases and stock. Pricing: ${PRICE_SUMMARY}.`}
         primaryCtaLabel="Book a Demo"
       />
 

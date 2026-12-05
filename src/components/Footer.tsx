@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Logo from "@/components/common/Logo";
 import {
   FaFacebookF,
@@ -17,7 +18,23 @@ const socialClass =
 const linkClass = "hover:text-primary transition-colors";
 
 export default function Footer() {
+  const pathname = usePathname();
   const currentYear = new Date().getFullYear();
+
+  // Ad landing pages (/lp/*) keep only the legal links ad platforms require.
+  if (pathname.startsWith("/lp/")) {
+    return (
+      <footer className="bg-surface text-muted border-t border-surface-border py-6 text-xs">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p>© {currentYear} DigiNizam · Lahore, Pakistan</p>
+          <nav className="flex gap-5">
+            <Link href="/privacy" className={linkClass}>Privacy Policy</Link>
+            <Link href="/contact" className={linkClass}>Contact</Link>
+          </nav>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer className="bg-surface text-foreground pt-10 pb-6 relative overflow-hidden">

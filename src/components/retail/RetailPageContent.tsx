@@ -10,6 +10,7 @@ import IndustryContextLinks from "@/components/common/IndustryContextLinks";
 import SeoFaq from "@/components/seo/SeoFaq";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqJsonLd, type FaqItem } from "@/lib/seo";
+import { PRICE_SUMMARY } from "@/lib/pricing";
 
 const retailFaqs: FaqItem[] = [
   {
@@ -30,7 +31,7 @@ const retailFaqs: FaqItem[] = [
   },
   {
     q: "Can DigiNizam manage more than one retail branch?",
-    a: "Yes. DigiNizam supports multi-branch setups with connected stock, sales and reporting across outlets. The outlets, terminals and access for your business are agreed during the demo, and pricing is discussed after the requirements review.",
+    a: "Yes. DigiNizam supports multi-branch setups with connected stock, sales and reporting across outlets. The outlets, terminals and access for your business are agreed during the demo, and a multi-branch setup gets a custom price after the requirements review.",
   },
   {
     q: "What is retail shop management software?",
@@ -188,7 +189,7 @@ export default function RetailPageContent() {
 
       <SiteCTA
         title="Review DigiNizam for Your Retail Store"
-        description="Book a demo to review billing, inventory, purchasing and reports for your store. Pricing is discussed after the demo, once requirements are understood."
+        description={`Book a demo to review billing, inventory, purchasing and reports for your store. Pricing: ${PRICE_SUMMARY}.`}
         primaryCtaLabel="Book a Demo"
       />
       <ProductClientele bgLight={true} />

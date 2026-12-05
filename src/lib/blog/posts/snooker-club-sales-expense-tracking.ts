@@ -193,11 +193,11 @@ export const snookerBlog3: BlogPost = {
         "Products and inventory: product records and stock movements across DigiNizam's platform features. Confirm how snacks and drinks are set up for your club during the demo.",
       ],
       outro:
-        "DigiNizam does not offer online payment integration. Sessions are settled in cash or added to the customer's credit balance; if you take card payments on a separate terminal, confirm in the demo how they are recorded. Read how pricing is agreed and, for the bigger picture, what snooker club management software is.",
+        "DigiNizam does not offer online payment integration. Sessions are settled in cash or added to the customer's credit balance; if you take card payments on a separate terminal, confirm in the demo how they are recorded. See DigiNizam pricing and, for the bigger picture, what snooker club management software is.",
       links: [
         { href: "/products/snooker", label: "snooker club software" },
         { href: "/features", label: "platform features" },
-        { href: "/pricing", label: "how pricing is agreed" },
+        { href: "/pricing", label: "DigiNizam pricing" },
         { href: "/blog/what-is-snooker-club-management-software", label: "what snooker club management software is" },
       ],
     },
@@ -231,7 +231,7 @@ export const snookerBlog3: BlogPost = {
     {
       type: "cta",
       title: "See your club's numbers in one place",
-      body: "Bring last month's sales, expenses and a typical credit customer to a DigiNizam demo. The team will show how sessions, snacks and drinks, credit, expenses and daily closing come together in reports for your club. Pricing is agreed after the demo once your requirements are clear.",
+      body: "Bring last month's sales, expenses and a typical credit customer to a DigiNizam demo. The team will show how sessions, snacks and drinks, credit, expenses and daily closing come together in reports for your club. A single club costs Rs 10,000 per month; more branches get a custom price.",
       links: [{ href: "/demo", label: "DigiNizam demo" }],
       buttonLabel: "Book a demo",
       href: "/demo",

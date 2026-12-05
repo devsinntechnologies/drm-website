@@ -10,6 +10,7 @@ import IndustryContextLinks from "@/components/common/IndustryContextLinks";
 import SeoFaq from "@/components/seo/SeoFaq";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqJsonLd, type FaqItem } from "@/lib/seo";
+import { PRICE_SUMMARY } from "@/lib/pricing";
 
 const electricFaqs: FaqItem[] = [
   {
@@ -169,7 +170,7 @@ export default function ElectricPageContent() {
 
       <SiteCTA
         title="Review DigiNizam for Your Electrical Store"
-        description="Book a demo to review counter billing, product units, purchasing and stock records. Pricing is discussed after the demo, once requirements are understood."
+        description={`Book a demo to review counter billing, product units, purchasing and stock records. Pricing: ${PRICE_SUMMARY}.`}
         primaryCtaLabel="Book a Demo"
       />
       <ProductClientele bgLight={true} />

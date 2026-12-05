@@ -7,11 +7,15 @@ import { SnookerHero, GameWalkthrough } from "./SnookerWalkthrough";
 import SectionShell from "@/components/common/SectionShell";
 import SectionHeader from "@/components/common/SectionHeader";
 import SiteCTA from "@/components/common/SiteCTA";
+import StickyDemoBar from "@/components/common/StickyDemoBar";
 import SectionCopy from "@/components/common/SectionCopy";
 import IndustryContextLinks from "@/components/common/IndustryContextLinks";
 import SeoFaq from "@/components/seo/SeoFaq";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqJsonLd, type FaqItem } from "@/lib/seo";
+import { demoHref } from "@/lib/contact";
+import { PRICE_SHORT, PRICE_SUMMARY } from "@/lib/pricing";
+import PricingCards from "@/components/pricing/PricingCards";
 import {
   FiMonitor,
   FiGrid,
@@ -24,7 +28,6 @@ import {
   FiBell,
   FiMapPin,
   FiSettings,
-  FiAward,
 } from "react-icons/fi";
 
 const linkClass = "text-primary font-semibold hover:underline";
@@ -50,15 +53,6 @@ const CORE_MODULES = [
   { n: 18, title: "Audit Logs", desc: "Review the history and records available for changes and session activity. Confirm retention, access and audit requirements for the selected setup.", icon: <FiFileText /> },
   { n: 19, title: "Notifications", desc: "Alerts for overdue credit, cash discrepancies, large discounts, maintenance issues, and pending closings.", icon: <FiBell /> },
   { n: 20, title: "Branch Management", desc: "Multiple club locations with separate tables, employees, pricing, hours, settings, and consolidated reporting.", icon: <FiMapPin /> },
-  { n: 21, title: "SaaS Administration", desc: "Platform Super Admin for onboarding clubs, tenant status, support access, usage, and platform configuration.", icon: <FiSettings /> },
-];
-
-const FUTURE_MODULES: { n: number; title: string; desc: string; badge?: string }[] = [
-  { n: 22, title: "Club subscription administration", desc: "Planned administration functionality. The current commercial process remains a demo, requirements discussion and agreed pricing. Online payment integration is unavailable." },
-  { n: 23, title: "Tournament Management", desc: "Create tournaments/leagues, register players, generate brackets, schedule tables, record scores, standings, and prize pools." },
-  { n: 24, title: "Membership System", desc: "Paid membership tiers with special pricing, validity periods, member benefits, QR membership cards, and renewals." },
-  { n: 25, title: "Loyalty Programme", desc: "Customer reward points, redemption rules, loyalty levels, expiry policies, and loyalty reporting." },
-  { n: 26, title: "Online customer self-booking", badge: "Custom option", desc: "Not currently available. Club staff manage table reservations and bookings in Table Management. If your club needs customers to book online, DigiNizam can build it as a custom feature for an additional charge. Online payment integration is unavailable." },
 ];
 
 const snookerFaqs: FaqItem[] = [
@@ -170,27 +164,6 @@ export default function SnookerPageContent() {
         </details>
       </SectionShell>
 
-      <SectionShell>
-        <SectionHeader
-          align="center"
-          label="Roadmap"
-          title="Planned Modules and Custom Options"
-          description="These modules are not available to enable now. Planned items have no confirmed release date or scope; custom options can be developed on request for an additional charge."
-        />
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {FUTURE_MODULES.map((module) => (
-            <article key={module.title} className="rounded-2xl border border-surface-border bg-surface p-5">
-              <div className="mb-2 flex items-center gap-2 text-primary">
-                <FiAward />
-                <p className="text-[11px] font-bold uppercase tracking-wider">{module.badge ?? "Planned"}</p>
-              </div>
-              <h3 className="font-semibold text-foreground">{module.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{module.desc}</p>
-            </article>
-          ))}
-        </div>
-      </SectionShell>
-
       <SectionCopy label="Your setup" title="Discuss Your Club Setup" reverse>
         <p>
           Snooker clubs and pool halls can review table-session billing and receipts
@@ -215,6 +188,12 @@ export default function SnookerPageContent() {
         <IndustryContextLinks featuresLabel="DigiNizam platform features" />
       </SectionCopy>
 
+      <PricingCards
+        type="snooker"
+        title="Snooker club software pricing"
+        description="One fixed monthly price for a single club. More branches or custom needs get a custom price."
+      />
+
       <SeoFaq
         label="Snooker club software"
         title="Snooker club software questions"
@@ -224,8 +203,14 @@ export default function SnookerPageContent() {
 
       <SiteCTA
         title="Review DigiNizam for Your Snooker Club"
-        description="Book a demo to review table selection, session billing and receipts for your club. Pricing is discussed after the demo, once requirements are understood."
+        description={`Book a demo to review table selection, session billing and receipts for your club. Pricing: ${PRICE_SUMMARY}.`}
         primaryCtaLabel="Book a Snooker Demo"
+        primaryHref={demoHref("snooker")}
+      />
+      <StickyDemoBar
+        type="snooker"
+        title="Run your club from one counter"
+        subtitle={`${PRICE_SHORT} for one club · Free demo`}
       />
     </div>
   );

@@ -168,11 +168,11 @@ export const snookerBlog1: BlogPost = {
         "Control: a dashboard, reports by table, staff and branch, user roles and module-level permissions, and multi-branch management.",
       ],
       outro:
-        "Tournaments, memberships and loyalty are planned, not currently available. Table reservations are recorded by club staff; online customer self-booking is not available but can be built as a custom feature for an additional charge. DigiNizam serves customers globally in English with 24/7 support, and there is no online payment integration. Review the wider DigiNizam features and how pricing is agreed.",
+        "Tournaments, memberships and loyalty are planned, not currently available. Table reservations are recorded by club staff; online customer self-booking is not available but can be built as a custom feature for an additional charge. DigiNizam serves customers globally in English with 24/7 support, and there is no online payment integration. Review the wider DigiNizam features and see DigiNizam pricing.",
       links: [
         { href: "/products/snooker", label: "snooker club software" },
         { href: "/features", label: "DigiNizam features" },
-        { href: "/pricing", label: "how pricing is agreed" },
+        { href: "/pricing", label: "DigiNizam pricing" },
       ],
     },
     {
@@ -217,7 +217,7 @@ export const snookerBlog1: BlogPost = {
     {
       type: "cta",
       title: "See DigiNizam running your club",
-      body: "Book a DigiNizam demo with your table list, your game rates and one busy evening in mind. The team will walk through sessions, billing, credit, expenses and reports for your setup. If you want to proceed, pricing is agreed after the demo once your requirements are clear.",
+      body: "Book a DigiNizam demo with your table list, your game rates and one busy evening in mind. The team will walk through sessions, billing, credit, expenses and reports for your setup. A single club costs Rs 10,000 per month; more branches get a custom price.",
       links: [{ href: "/demo", label: "DigiNizam demo" }],
       buttonLabel: "Book a demo",
       href: "/demo",

@@ -2,14 +2,14 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 
-import { PHONE_WHATSAPP } from "@/lib/contact";
-
-const WHATSAPP_URL = `https://wa.me/${PHONE_WHATSAPP}?text=Hi%20DigiNizam%2C%20I%20want%20a%20free%20demo`;
+import { leadTypeFromPath, whatsappUrl } from "@/lib/contact";
 
 const FloatingWidgets = () => {
+  const pathname = usePathname();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ const FloatingWidgets = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-[100] flex flex-col gap-3">
+    <div className="floating-widgets fixed bottom-6 right-6 z-[100] flex flex-col gap-3">
       <motion.div
         initial={{ opacity: 0, scale: 0.8, x: 16 }}
         animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -31,7 +31,8 @@ const FloatingWidgets = () => {
         className="relative group"
       >
         <a
-          href={WHATSAPP_URL}
+          href={whatsappUrl(leadTypeFromPath(pathname))}
+          data-track="floating"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"

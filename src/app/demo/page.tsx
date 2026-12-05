@@ -25,7 +25,7 @@ export default function DemoPage() {
           { href: "/", label: "POS software" },
           { href: "/products/retail", label: "retail POS software" },
           { href: "/features", label: "POS software features" },
-          { href: "/pricing", label: "Discuss POS software pricing" },
+          { href: "/pricing", label: "POS software pricing" },
           { href: "/industries", label: "industry-specific POS solutions" },
         ]}
       />

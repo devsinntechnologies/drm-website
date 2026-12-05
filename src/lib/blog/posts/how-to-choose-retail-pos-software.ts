@@ -104,7 +104,7 @@ export const retailBlog4: BlogPost = {
     {
       type: "cta",
       title: "Evaluate DigiNizam using your own checklist",
-      body: "Review the retail software page and book a demo with your products and test transactions. Confirm what the selected setup supports. DigiNizam serves customers globally in English with 24/7 support. Pricing is discussed after the demo and requirements review. Online payment integration is not available.",
+      body: "Review the retail software page and book a demo with your products and test transactions. Confirm what the selected setup supports. DigiNizam serves customers globally in English with 24/7 support. A single branch costs Rs 10,000 per month; larger setups get a custom price after the demo. Online payment integration is not available.",
       links: [
         { href: "/products/retail", label: "retail software page" },
         { href: "/demo", label: "book a demo" },

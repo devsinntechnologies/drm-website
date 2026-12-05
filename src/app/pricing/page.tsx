@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PricingHero from "@/components/pricing/PricingHero";
-import PricingPlans from "@/components/pricing/PricingPlans";
+import PricingCards from "@/components/pricing/PricingCards";
 import PricingBenefits from "@/components/pricing/PricingBenefits";
 import PricingSeoSections from "@/components/pricing/PricingSeoSections";
 import SeoFaq from "@/components/seo/SeoFaq";
@@ -10,27 +10,31 @@ import { pageMetadata, type FaqItem } from "@/lib/seo";
 
 const pricingFaqs: FaqItem[] = [
   {
-    "q": "How much does POS software cost?",
-    "a": "DigiNizam does not currently have fixed published pricing. Book a demo first. If you want to proceed, discuss your business requirements with the team and agree on pricing."
+    q: "How much does POS software cost?",
+    a: "DigiNizam has two options. The Single Branch plan is Rs 10,000 per month for one branch, with 2 staff accounts, multiple tables, products, and maintenance and support included. Businesses with more branches, more staff or custom features get a custom price, agreed after a free demo. Prices cover software only; hardware is not included."
   },
   {
-    "q": "What affects POS software pricing?",
-    "a": "Your outlets, billing counters, selected modules, inventory workflows, hardware needs and setup requirements shape the pricing discussion. DigiNizam reviews these requirements with you after the demo if you choose to proceed."
+    q: "Is the price the same for snooker clubs and restaurants?",
+    a: "Yes. The Single Branch plan is Rs 10,000 per month for a snooker club, a restaurant or any other single-branch business. Larger setups get a custom price."
   },
   {
-    "q": "Is POS hardware included in software pricing?",
-    "a": "Hardware is not assumed to be included in software pricing. Confirm your specific quote for terminals, receipt printers, scanners and any other devices, along with setup and support. Use the written agreement to establish what is included."
+    q: "What affects POS software pricing?",
+    a: "The Single Branch plan has a fixed monthly price. For a custom price, your branches, staff accounts, billing counters, selected modules, hardware needs and setup requirements shape the quote."
   },
   {
-    "q": "How do I get a DigiNizam quote?",
-    "a": "Book a Demo to Discuss Pricing. Start with a DigiNizam walkthrough. If you want to proceed, share your business type, outlets, counters and required workflows, then discuss and agree on pricing with the team."
+    q: "Is POS hardware included in software pricing?",
+    a: "No. DigiNizam pricing covers software only. The Rs 10,000 per month Single Branch plan and custom prices do not include hardware such as PCs, terminals, receipt printers or scanners. Ask the team which devices are compatible during the demo."
+  },
+  {
+    q: "How do I get a DigiNizam quote?",
+    a: "For one branch, book a free demo and start on the Rs 10,000 per month plan. For more branches or custom features, book a demo or message DigiNizam on WhatsApp with your business type, branches, staff and required workflows to get a custom price."
   }
 ];
 
 export const metadata: Metadata = pageMetadata({
   title: "POS Software Pricing | DigiNizam",
   description:
-    "Book a DigiNizam demo first. If you choose to proceed, discuss your requirements with our team and agree on pricing for your business.",
+    "DigiNizam POS pricing: Rs 10,000 per month for a single branch with 2 staff accounts, maintenance and support, or a custom price for larger setups.",
   path: "/pricing",
 });
 
@@ -38,7 +42,11 @@ export default function PricingPage() {
   return (
     <div className="bg-background">
       <PricingHero />
-      <PricingPlans />
+      <PricingCards
+        label="Plans"
+        title="Two ways to pay"
+        description="A fixed monthly price for a single branch, made for snooker clubs and restaurants, or a custom price for anything bigger."
+      />
       <PricingSeoSections />
       <PricingBenefits />
       <SeoFaq
@@ -54,13 +62,14 @@ export default function PricingPage() {
           { href: "/industries", label: "industry workflows" },
           { href: "/products/retail", label: "retail POS software" },
           { href: "/products/restaurant", label: "restaurant POS software" },
+          { href: "/products/snooker", label: "snooker club software" },
           { href: "/demo", label: "get a POS software demo" },
         ]}
       />
       <SiteCTA
-        title="Book a Demo to Discuss Pricing"
-        primaryCtaLabel="Book a Demo to Discuss Pricing"
-        description="See the product first. If you choose to proceed, discuss your requirements and agree on pricing with the DigiNizam team."
+        title="Start with a free demo"
+        primaryCtaLabel="Book free demo"
+        description="See the product first. One branch is Rs 10,000 per month; larger setups get a custom price."
       />
     </div>
   );
