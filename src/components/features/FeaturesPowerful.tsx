@@ -59,7 +59,7 @@ const FeaturesPowerful = () => {
               >
                 {f.icon}
               </motion.div>
-              <h3 className="text-xl md:text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">{f.title}</h3>
+              <h3 className="text-xl md:text-2xl font-bold text-foreground mb-3 group-hover:text-interaction transition-colors">{f.title}</h3>
               <p className="text-muted leading-relaxed font-medium">{f.desc}</p>
             </motion.div>
           ))}

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { SnookerHero, GameWalkthrough } from "./SnookerWalkthrough";
+import SnookerPricingSection from "./SnookerPricingSection";
 import SectionShell from "@/components/common/SectionShell";
 import SectionHeader from "@/components/common/SectionHeader";
 import SiteCTA from "@/components/common/SiteCTA";
@@ -96,6 +97,7 @@ export default function SnookerPageContent() {
   return (
     <div className="min-h-screen bg-background">
       <SnookerHero />
+      <SnookerPricingSection />
       <GameWalkthrough />
 
       <JsonLd data={faqJsonLd(snookerFaqs)} />

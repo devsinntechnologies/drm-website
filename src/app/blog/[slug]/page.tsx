@@ -83,11 +83,11 @@ export default async function BlogPostPage({ params }: PageProps) {
           aria-label="Breadcrumb"
           className="mb-4 text-xs font-semibold text-muted flex flex-wrap items-center gap-1.5"
         >
-          <Link href="/" className="hover:text-primary transition-colors">
+          <Link href="/" className="hover:text-interaction transition-colors">
             Home
           </Link>
           <span aria-hidden>/</span>
-          <Link href="/blog" className="hover:text-primary transition-colors">
+          <Link href="/blog" className="hover:text-interaction transition-colors">
             Blog
           </Link>
           <span aria-hidden>/</span>

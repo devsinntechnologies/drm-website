@@ -78,7 +78,7 @@ const TermsContent = () => {
                 {section.icon}
               </div>
 
-              <h3 className="text-sm font-black text-foreground mb-1.5 group-hover:text-primary transition-colors">
+              <h3 className="text-sm font-black text-foreground mb-1.5 group-hover:text-interaction transition-colors">
                 {section.title}
               </h3>
 

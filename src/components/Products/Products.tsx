@@ -377,7 +377,7 @@ export default function Products() {
                             <span className="w-5 h-5 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
                               <FiCheck className="text-xs" />
                             </span>
-                            <span className="text-xs font-bold text-foreground/90 group-hover:text-primary transition-colors">
+                            <span className="text-xs font-bold text-foreground/90 group-hover:text-interaction transition-colors">
                               {feature}
                             </span>
                           </div>

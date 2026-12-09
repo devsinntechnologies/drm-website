@@ -192,7 +192,7 @@ export default function HrDigitalizationContent() {
               <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-2.5 group-hover:bg-primary group-hover:text-white transition-all">
                 <FiUsers size={18} />
               </div>
-              <h3 className="text-sm font-black text-foreground mb-1 group-hover:text-primary transition-colors">Employee Self-Service Portal</h3>
+              <h3 className="text-sm font-black text-foreground mb-1 group-hover:text-interaction transition-colors">Employee Self-Service Portal</h3>
               <p className="text-muted text-xs leading-relaxed font-normal">
                 Digital portal for leave applications, payslip downloads, tax certificates, and personal profile updates.
               </p>
@@ -208,7 +208,7 @@ export default function HrDigitalizationContent() {
               <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-2.5 group-hover:bg-primary group-hover:text-white transition-all">
                 <FiTrendingUp size={18} />
               </div>
-              <h3 className="text-sm font-black text-foreground mb-1 group-hover:text-primary transition-colors">Performance & Appraisal System</h3>
+              <h3 className="text-sm font-black text-foreground mb-1 group-hover:text-interaction transition-colors">Performance & Appraisal System</h3>
               <p className="text-muted text-xs leading-relaxed font-normal">
                 KPI tracking, performance evaluations and increment calculations.
               </p>
@@ -224,7 +224,7 @@ export default function HrDigitalizationContent() {
               <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-2.5 group-hover:bg-primary group-hover:text-white transition-all">
                 <FiFileText size={18} />
               </div>
-              <h3 className="text-sm font-black text-foreground mb-1 group-hover:text-primary transition-colors">Recruitment & Onboarding</h3>
+              <h3 className="text-sm font-black text-foreground mb-1 group-hover:text-interaction transition-colors">Recruitment & Onboarding</h3>
               <p className="text-muted text-xs leading-relaxed font-normal">
                 Job postings, applicant tracking, interview scheduling and digital onboarding documents.
               </p>

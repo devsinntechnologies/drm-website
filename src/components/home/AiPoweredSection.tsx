@@ -72,7 +72,7 @@ const AiPoweredSection: React.FC = () => {
               </div>
 
               {/* Title */}
-              <h3 className="text-lg font-black text-white mb-3 group-hover:text-primary transition-colors">
+              <h3 className="text-lg font-black text-white mb-3 group-hover:text-interaction transition-colors">
                 {feat.title}
               </h3>
 

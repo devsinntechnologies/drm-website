@@ -59,7 +59,7 @@ const SupportOptions = () => {
               >
                 {option.icon}
               </motion.div>
-              <h3 className="text-base font-extrabold text-foreground mb-4 group-hover:text-primary transition-colors">{option.title}</h3>
+              <h3 className="text-base font-extrabold text-foreground mb-4 group-hover:text-interaction transition-colors">{option.title}</h3>
               <p className="text-muted leading-relaxed font-bold mb-5 flex-1">{option.desc}</p>
               <motion.a 
                 href={option.link} 

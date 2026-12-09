@@ -47,7 +47,7 @@ const CoreFeaturesList = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <span className="text-sm font-bold text-foreground/80 leading-tight group-hover:text-primary transition-colors">{feature}</span>
+              <span className="text-sm font-bold text-foreground/80 leading-tight group-hover:text-interaction transition-colors">{feature}</span>
             </motion.div>
           ))}
         </div>

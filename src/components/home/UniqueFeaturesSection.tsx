@@ -62,7 +62,7 @@ const UniqueFeaturesSection: React.FC = () => {
                 <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center text-xl mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
                   {usp.icon}
                 </div>
-                <h3 className="text-base font-extrabold text-foreground mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-base font-extrabold text-foreground mb-2 group-hover:text-interaction transition-colors">
                   {usp.title}
                 </h3>
                 <p className="text-muted text-xs leading-relaxed font-semibold">

@@ -85,7 +85,7 @@ const SupportWhy = () => {
                 >
                   {reason.icon}
                 </motion.div>
-                <h4 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{reason.title}</h4>
+                <h4 className="text-lg font-bold text-foreground mb-2 group-hover:text-interaction transition-colors">{reason.title}</h4>
                 <p className="text-sm text-muted font-medium leading-relaxed">{reason.desc}</p>
               </motion.div>
             ))}

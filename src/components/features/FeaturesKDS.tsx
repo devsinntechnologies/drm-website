@@ -134,7 +134,7 @@ const FeaturesKDS = () => {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <p className="text-sm font-bold text-foreground/80 leading-relaxed group-hover:text-primary transition-colors">
+                  <p className="text-sm font-bold text-foreground/80 leading-relaxed group-hover:text-interaction transition-colors">
                     {point}
                   </p>
                 </motion.li>

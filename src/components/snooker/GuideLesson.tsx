@@ -11,7 +11,12 @@ export default function GuideLesson({ lesson }: { lesson: GuideLessonData }) {
     </div>
     <div className={lesson.screen ? styles.lessonGrid : ""}>
       <div>
-        <ol className={styles.instructions}>{lesson.instructions.map(instruction => <li key={instruction}>{instruction}</li>)}</ol>
+        <ol className={styles.instructions} data-guide-steps="">
+          {lesson.instructions.map((instruction, index) => <li key={instruction}>
+            <span data-guide-step="" style={{ transitionDelay: `${index * 90}ms` }} className="guide-step-badge guide-step-badge--lesson">{index + 1}</span>
+            <span>{instruction}</span>
+          </li>)}
+        </ol>
         {lesson.note && <aside className={styles.note}><strong>Check with your club setup: </strong>{lesson.note}</aside>}
         <p className={styles.outcome}><strong>You should see: </strong>{lesson.outcome}</p>
       </div>

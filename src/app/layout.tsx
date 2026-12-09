@@ -6,8 +6,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWidgets from "@/components/FloatingWidgets";
-import CardTilt from "@/components/common/CardTilt";
 import JsonLd from "@/components/seo/JsonLd";
+import MotionSystem from "@/components/common/MotionSystem";
 import { SITE_URL, organizationJsonLd } from "@/lib/seo";
 
 const poppins = Poppins({
@@ -93,12 +93,13 @@ gtag('config', 'G-4WD5FEECW3');`}
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "y0pl00mkld");`}
         </Script>
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <FloatingWidgets />
-        <CardTilt />
-        <Footer />
-        <JsonLd data={organizationJsonLd} />
+        <MotionSystem>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <FloatingWidgets />
+          <Footer />
+          <JsonLd data={organizationJsonLd} />
+        </MotionSystem>
       </body>
     </html>
   );

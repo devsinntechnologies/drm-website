@@ -208,7 +208,7 @@ export function SnookerHero() {
           </div>
           <p className={styles.tags}><span>Table sessions</span><span>Cash &amp; udhar</span><span>Printed bills</span></p>
         </div>
-        <SnookerScreenshot screen="session" eager size="large" />
+        <SnookerScreenshot screen="session" eager floating size="large" />
       </div>
     </div>
   </section>;

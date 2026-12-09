@@ -44,7 +44,7 @@ export default function ProductClientele({ bgLight = true }: { bgLight?: boolean
             <div className="relative w-8 h-8 mb-1.5 grayscale group-hover:grayscale-0 transition-all">
               <Image src={client.logo} alt="" fill sizes="32px" className="object-contain" />
             </div>
-            <span className="text-[10px] font-semibold text-muted group-hover:text-primary transition-colors truncate w-full">
+            <span className="text-[10px] font-semibold text-muted group-hover:text-interaction transition-colors truncate w-full">
               {client.name}
             </span>
           </motion.div>

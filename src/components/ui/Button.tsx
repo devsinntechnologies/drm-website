@@ -42,8 +42,7 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const classes = [
-    "inline-flex items-center justify-center gap-2 rounded-[var(--radius-btn)] font-semibold tracking-wide",
-    "transition-all duration-200 ease-out active:scale-[0.98]",
+    "motion-button inline-flex items-center justify-center gap-2 rounded-[var(--radius-btn)] font-semibold tracking-wide",
     "focus-visible:outline-none focus-visible:shadow-[var(--focus-ring)]",
     "disabled:opacity-50 disabled:pointer-events-none",
     sizeClasses[size],
