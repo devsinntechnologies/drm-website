@@ -45,7 +45,7 @@ export default function StickyDemoBar() {
               </Button>
               <Link
                 href="/pricing"
-                className="text-xs font-semibold text-primary hover:text-primary-hover px-3 py-2"
+                className="text-xs font-semibold text-primary hover:text-interaction px-3 py-2"
               >
                 View pricing
               </Link>

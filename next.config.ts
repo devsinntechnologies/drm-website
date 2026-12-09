@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
   images: {
-    // 75 is the default; 90 keeps on-screen UI text sharp in product shots (hero).
+    formats: ["image/webp"],
+    // 75 is the default; 90 keeps on-screen UI text sharp in product shots.
     qualities: [75, 90],
     remotePatterns: [
       {

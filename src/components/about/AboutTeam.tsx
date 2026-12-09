@@ -46,7 +46,7 @@ export default function AboutTechStack() {
                 <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3.5 group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
                   {item.icon}
                 </div>
-                <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-interaction transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-xs text-muted leading-relaxed font-normal mb-4">

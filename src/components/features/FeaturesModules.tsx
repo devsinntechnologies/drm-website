@@ -14,7 +14,7 @@ const FeaturesModules = () => {
   },
   {
     "t": "Supplier Records",
-    "c": "bg-purple-500/10 text-purple-500"
+    "c": "bg-primary/10 text-primary"
   },
   {
     "t": "Inventory",

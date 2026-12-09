@@ -5,8 +5,8 @@ import { useRef, useState } from "react";
 import { snookerScreens, type ScreenSpec, type SnookerScreenId } from "@/lib/snooker-media";
 import styles from "./snooker.module.css";
 
-export default function SnookerScreenshot({ screen, eager = false, compact = false, responsive = false, size }: {
-  screen: SnookerScreenId; eager?: boolean; compact?: boolean; responsive?: boolean; size?: "standard" | "large";
+export default function SnookerScreenshot({ screen, eager = false, compact = false, responsive = false, floating = false, size }: {
+  screen: SnookerScreenId; eager?: boolean; compact?: boolean; responsive?: boolean; floating?: boolean; size?: "standard" | "large";
 }) {
   const spec: ScreenSpec = snookerScreens[screen];
   const originalFile = spec.fullFile ?? spec.file;
@@ -26,13 +26,24 @@ export default function SnookerScreenshot({ screen, eager = false, compact = fal
     responsive ? styles.imageRevealFrame : "",
   ].filter(Boolean).join(" ") || undefined;
   const figureClass = sizeClass ? `${styles.figure} ${sizeClass}` : styles.figure;
-  const mainImage = <Image src={`/snooker/${originalFile}.png`} alt={spec.alt} width={width} height={height}
-    unoptimized sizes={imageSizes}
-    loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} className="h-auto w-full" />;
+  const openImage = () => {
+    setZoomed(false);
+    if (!dialog.current?.open) dialog.current?.showModal();
+  };
+  const mainImage = <button type="button" className={`screenshot-trigger ${styles.screenshotTrigger}`} onClick={openImage} aria-label={`View full screen: ${spec.alt}`}>
+    <Image src={`/snooker/${originalFile}.png`} alt={spec.alt} width={width} height={height}
+      quality={90} sizes={imageSizes}
+      loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} className="h-auto w-full" />
+  </button>;
 
   return (
     <figure data-no-tilt className={figureClass}>
-      <div className={styles.screen}>
+      <div className={`${styles.screen} browser-window-shot`}>
+        <div className={styles.browserToolbar} aria-hidden="true">
+          <div className={styles.browserDots}><span /><span /><span /></div>
+          <span>DigiNizam POS</span>
+        </div>
+        <div className={`${styles.screenContent} ${floating ? "hero-image-float" : ""}`}>
         {responsive ? <>
           <div className={desktopImageClass} data-image-reveal="">
             <div className={styles.revealImage} data-reveal-image="">{mainImage}</div>
@@ -40,13 +51,16 @@ export default function SnookerScreenshot({ screen, eager = false, compact = fal
           {mobileImages.length > 0 && <div className={styles.responsiveMobileCrops}>
             {mobileImages.map((image, index) => <div key={`${image.file}-${index}`} className={`${styles.responsiveMobileCrop} ${styles.imageRevealFrame}`} data-image-reveal="">
               <div className={styles.revealImage} data-reveal-image="">
-                <Image src={`/snooker/${image.file}.webp`} alt={image.alt} width={image.width} height={image.height}
-                  unoptimized sizes="(max-width: 639px) calc(100vw - 64px), 400px" loading="lazy" className="h-auto w-full" />
+                <button type="button" className={`screenshot-trigger ${styles.screenshotTrigger}`} onClick={openImage} aria-label={`View full screen: ${image.alt}`}>
+                  <Image src={`/snooker/${image.file}.webp`} alt={image.alt} width={image.width} height={image.height}
+                    unoptimized sizes="(max-width: 639px) calc(100vw - 64px), 400px" loading="lazy" className="h-auto w-full" />
+                </button>
               </div>
               <p>{image.alt}</p>
             </div>)}
           </div>}
         </> : mainImage}
+        </div>
       </div>
       <figcaption className={styles.caption}>
         {!compact && <span>{spec.caption}</span>}
@@ -54,19 +68,19 @@ export default function SnookerScreenshot({ screen, eager = false, compact = fal
           View full screen<span className="sr-only">: {screen}</span>
         </button>
       </figcaption>
-      <dialog ref={dialog} className={styles.imageDialog} aria-label={`Full screen screenshot: ${screen}`}>
-        <div className={styles.dialogBar}>
+      <dialog ref={dialog} className={`${styles.imageDialog} screenshot-lightbox`} aria-label={`Full screen screenshot: ${screen}`}>
+        <div className={`${styles.dialogBar} screenshot-lightbox-bar`}>
           <p>{spec.caption}</p>
-          <div className={styles.dialogActions}>
-            <button type="button" onClick={() => setZoomed(value => !value)} className={styles.dialogClose} aria-label={zoomed ? "Fit screenshot to screen" : "View screenshot at original size"}>
+          <div className={`${styles.dialogActions} screenshot-lightbox-actions`}>
+            <button type="button" onClick={() => setZoomed(value => !value)} className={`${styles.dialogClose} screenshot-lightbox-action`} aria-label={zoomed ? "Fit screenshot to screen" : "View screenshot at original size"}>
               {zoomed ? "Fit to screen" : "Actual size"}
             </button>
-            <button type="button" onClick={() => dialog.current?.close()} className={styles.dialogClose} aria-label="Close full screen screenshot">Close</button>
+            <button type="button" onClick={() => dialog.current?.close()} className={`${styles.dialogClose} screenshot-lightbox-action`} aria-label="Close full screen screenshot">Close</button>
           </div>
         </div>
-        <div className={styles.imageViewport}>
+        <div className={`${styles.imageViewport} screenshot-lightbox-viewport`}>
           <Image src={`/snooker/${originalFile}.png`} alt={spec.alt} width={width} height={height}
-            unoptimized sizes={zoomed ? `${width}px` : "96vw"} className={`${styles.fullImage} ${zoomed ? styles.zoomedImage : ""}`} />
+            quality={90} sizes={zoomed ? `${width}px` : "96vw"} loading="lazy" className={`${styles.fullImage} screenshot-lightbox-image ${zoomed ? styles.zoomedImage : ""}`} />
         </div>
       </dialog>
     </figure>

@@ -14,7 +14,7 @@ import {
 const socialClass =
   "w-10 h-10 rounded-xl bg-surface border border-surface-border flex items-center justify-center text-muted hover:text-primary-foreground hover:bg-primary hover:border-primary transition-all shadow-sm";
 
-const linkClass = "hover:text-primary transition-colors";
+const linkClass = "hover:text-interaction transition-colors";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();

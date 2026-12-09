@@ -97,7 +97,7 @@ export default function SoftwareSolutionContent() {
                 <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3 group-hover:bg-primary group-hover:text-white transition-all">
                   {card.icon}
                 </div>
-                <h3 className="text-base font-black text-foreground mb-1.5 group-hover:text-primary transition-colors">{card.title}</h3>
+                <h3 className="text-base font-black text-foreground mb-1.5 group-hover:text-interaction transition-colors">{card.title}</h3>
                 <p className="text-muted text-xs leading-relaxed font-normal">{card.desc}</p>
               </motion.div>
             ))}

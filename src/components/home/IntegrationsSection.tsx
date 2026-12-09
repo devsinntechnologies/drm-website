@@ -65,7 +65,7 @@ const IntegrationsSection: React.FC = () => {
                   </span>
                 </div>
 
-                <h3 className="text-base font-extrabold text-foreground mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-base font-extrabold text-foreground mb-2 group-hover:text-interaction transition-colors">
                   {item.name}
                 </h3>
                 <p className="text-muted text-xs leading-relaxed font-semibold">

@@ -82,7 +82,7 @@ export default function BlogGrid() {
                     <span>{post.readTime}</span>
                   </div>
 
-                  <h2 className="type-card-title text-foreground mb-4 group-hover:text-primary transition-colors line-clamp-2">
+                  <h2 className="type-card-title text-foreground mb-4 group-hover:text-interaction transition-colors line-clamp-2">
                     {post.title}
                   </h2>
 
@@ -95,7 +95,7 @@ export default function BlogGrid() {
                         {post.author}
                       </span>
                     </div>
-                    <span className="text-primary text-sm font-semibold group-hover:translate-x-0.5 transition-transform">
+                    <span className="text-interaction text-sm font-semibold group-hover:translate-x-0.5 transition-transform">
                       Read →
                     </span>
                   </div>

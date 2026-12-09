@@ -78,11 +78,11 @@ export const WhoWeAreSection: React.FC = () => {
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: easeOut }}
                 className="group flex gap-4 py-5 first:pt-0 last:pb-0"
               >
-                <span className="text-[11px] font-bold tabular-nums text-muted/70 pt-1.5 shrink-0 group-hover:text-primary transition-colors">
+                <span className="text-[11px] font-bold tabular-nums text-muted/70 pt-1.5 shrink-0 group-hover:text-interaction transition-colors">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground group-hover:text-interaction transition-colors">
                     {card.title}
                   </h3>
                   <p className="text-sm md:text-base text-muted leading-relaxed mt-1 max-w-lg">

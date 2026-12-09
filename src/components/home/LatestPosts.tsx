@@ -79,7 +79,7 @@ function PostCard({
           >
             {formatBlogDate(post.publishedAt)}
           </span>
-          <h4 className="text-xl font-extrabold text-foreground mb-4 group-hover:text-primary transition-colors leading-tight flex-1">
+          <h4 className="text-xl font-extrabold text-foreground mb-4 group-hover:text-interaction transition-colors leading-tight flex-1">
             {post.title}
           </h4>
           <div className="mt-auto pt-5 border-t border-surface-border/40">
@@ -148,7 +148,7 @@ const LatestPosts = () => {
               <motion.button
                 whileHover={{ scale: 1.05, y: -3 }}
                 whileTap={{ scale: 0.97 }}
-                className="px-6 py-3 glass-card rounded-xl text-foreground text-sm font-semibold hover:border-primary/50 transition-all hover:text-primary"
+                className="px-6 py-3 glass-card rounded-xl text-foreground text-sm font-semibold hover:border-primary/50 transition-all hover:text-interaction"
               >
                 View All Posts →
               </motion.button>

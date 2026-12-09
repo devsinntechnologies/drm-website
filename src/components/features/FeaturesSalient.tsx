@@ -75,7 +75,7 @@ const FeaturesSalient = () => {
                 >
                   <span className="text-lg group-hover:scale-125 transition-transform">{p.i}</span>
                   <div>
-                    <h3 className="font-extrabold text-foreground mb-1 group-hover:text-primary transition-colors">{p.t}</h3>
+                    <h3 className="font-extrabold text-foreground mb-1 group-hover:text-interaction transition-colors">{p.t}</h3>
                     <p className="text-sm text-muted leading-relaxed font-bold">{p.d}</p>
                   </div>
                 </motion.div>

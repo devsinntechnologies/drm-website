@@ -51,7 +51,7 @@ const SupportFAQ = () => {
                 onClick={() => setActiveIdx(activeIdx === i ? null : i)}
                 className="w-full py-6 px-8 flex items-center justify-between text-left group"
               >
-                <span className={`text-lg font-bold transition-colors ${activeIdx === i ? 'text-primary' : 'text-foreground group-hover:text-primary'}`}>
+                <span className={`text-lg font-bold transition-colors ${activeIdx === i ? 'text-primary' : 'text-foreground group-hover:text-interaction'}`}>
                   {faq.q}
                 </span>
                 <motion.div 
