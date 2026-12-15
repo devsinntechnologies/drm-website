@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { sendEmailForm } from "@/lib/emailjs";
+import { deliverLead, submitLead } from "@/lib/leads";
 import Link from "next/link";
 import { FiMapPin, FiPhone, FiMail, FiSend, FiClock, FiMessageCircle } from "react-icons/fi";
 import Button from "@/components/ui/Button";
@@ -69,7 +70,18 @@ export default function ContactForm() {
     setStatus("idle");
     setErrorMsg("");
 
-    sendEmailForm(form.current)
+    const data = new FormData(form.current);
+    const field = (key: string) => String(data.get(key) || "").trim() || undefined;
+    const portal = submitLead({
+      form: "contact",
+      name: field("user_name") || "",
+      email: field("user_email"),
+      phone: field("user_phone"),
+      subject: field("subject"),
+      message: field("message") || "",
+    });
+
+    deliverLead(sendEmailForm(form.current), portal)
       .then(() => {
         markFormSuccess(CONTACT_SUCCESS_TOKEN_KEY);
         window.location.replace(CONTACT_SUCCESS_PATH);
