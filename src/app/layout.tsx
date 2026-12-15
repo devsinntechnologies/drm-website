@@ -6,8 +6,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWidgets from "@/components/FloatingWidgets";
-import CardTilt from "@/components/common/CardTilt";
 import JsonLd from "@/components/seo/JsonLd";
+import MotionSystem from "@/components/common/MotionSystem";
 import { SITE_URL, organizationJsonLd } from "@/lib/seo";
 import AdTracking from "@/components/analytics/AdTracking";
 import { GA_ID, GOOGLE_ADS_ID, META_PIXEL_ID } from "@/lib/tracking";
@@ -112,12 +112,13 @@ fbq('track', 'PageView');`}
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "y0pl00mkld");`}
         </Script>
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <FloatingWidgets />
-        <CardTilt />
-        <Footer />
-        <JsonLd data={organizationJsonLd} />
+        <MotionSystem>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <FloatingWidgets />
+          <Footer />
+          <JsonLd data={organizationJsonLd} />
+        </MotionSystem>
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { SnookerHero, GameWalkthrough } from "./SnookerWalkthrough";
+import SnookerPricingSection from "./SnookerPricingSection";
 import SectionShell from "@/components/common/SectionShell";
 import SectionHeader from "@/components/common/SectionHeader";
 import SiteCTA from "@/components/common/SiteCTA";
@@ -15,7 +16,6 @@ import JsonLd from "@/components/seo/JsonLd";
 import { faqJsonLd, type FaqItem } from "@/lib/seo";
 import { demoHref } from "@/lib/contact";
 import { PRICE_SHORT, PRICE_SUMMARY } from "@/lib/pricing";
-import PricingCards from "@/components/pricing/PricingCards";
 import {
   FiMonitor,
   FiGrid,
@@ -90,6 +90,7 @@ export default function SnookerPageContent() {
   return (
     <div className="min-h-screen bg-background">
       <SnookerHero />
+      <SnookerPricingSection />
       <GameWalkthrough />
 
       <JsonLd data={faqJsonLd(snookerFaqs)} />
@@ -187,12 +188,6 @@ export default function SnookerPageContent() {
         </p>
         <IndustryContextLinks featuresLabel="DigiNizam platform features" />
       </SectionCopy>
-
-      <PricingCards
-        type="snooker"
-        title="Snooker club software pricing"
-        description="One fixed monthly price for a single club. More branches or custom needs get a custom price."
-      />
 
       <SeoFaq
         label="Snooker club software"

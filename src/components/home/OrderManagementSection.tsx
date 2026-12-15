@@ -74,7 +74,7 @@ const OrderManagementSection: React.FC = () => {
                   {src.icon}
                 </div>
                 <div>
-                  <h4 className="font-extrabold text-foreground text-base mb-1 group-hover:text-primary transition-colors duration-200">
+                  <h4 className="font-extrabold text-foreground text-base mb-1 group-hover:text-interaction transition-colors duration-200">
                     {src.name}
                   </h4>
                   <p className="text-muted text-xs leading-relaxed font-semibold">

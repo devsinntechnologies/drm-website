@@ -21,7 +21,7 @@ import Logo from "@/components/common/Logo";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
 
 const menuHeading = "text-primary text-xs font-bold uppercase tracking-wider mb-3 border-b border-surface-border pb-2";
-const menuLink = "hover:text-primary transition-colors block text-muted";
+const menuLink = "hover:text-interaction transition-colors block text-muted";
 
 const industries: { href: string; label: string }[] = [
   { href: "/products/retail", label: "Retail Store" },
@@ -55,7 +55,7 @@ const services = [
 function navLinkClass(active: boolean) {
   return active
     ? "nav-active font-semibold transition-colors"
-    : "text-foreground hover:text-primary transition-colors";
+    : "nav-hover text-foreground hover:text-interaction focus-visible:text-interaction transition-colors";
 }
 
 export default function Navbar() {
@@ -254,7 +254,7 @@ export default function Navbar() {
                             <Icon size={15} />
                           </span>
                           <span>
-                            <span className="block text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                            <span className="block text-sm font-semibold text-foreground group-hover:text-interaction transition-colors">
                               {item.label}
                             </span>
                             <span className="block text-[11px] text-muted mt-0.5">{item.desc}</span>
@@ -305,7 +305,7 @@ export default function Navbar() {
                             <Icon size={15} />
                           </span>
                           <span>
-                            <span className="block text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                            <span className="block text-sm font-semibold text-foreground group-hover:text-interaction transition-colors">
                               {item.label}
                             </span>
                             <span className="block text-[11px] text-muted mt-0.5">{item.desc}</span>
@@ -368,14 +368,14 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={() => setIsMobileMenuOpen(false)}
-            className={`block font-semibold text-sm py-2 ${isHome ? "text-primary" : "text-foreground hover:text-primary"}`}
+            className={`block font-semibold text-sm py-2 ${isHome ? "text-primary" : "text-foreground hover:text-interaction"}`}
           >
             Home
           </Link>
           <Link
             href="/about"
             onClick={() => setIsMobileMenuOpen(false)}
-            className={`block font-semibold text-sm py-2 ${isAbout ? "text-primary" : "text-foreground hover:text-primary"}`}
+            className={`block font-semibold text-sm py-2 ${isAbout ? "text-primary" : "text-foreground hover:text-interaction"}`}
           >
             About
           </Link>
@@ -384,7 +384,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setOpenMobileSection(openMobileSection === "products" ? null : "products")}
-              className={`flex items-center justify-between w-full font-semibold text-sm py-2 ${isProducts ? "text-primary" : "text-foreground hover:text-primary"}`}
+              className={`flex items-center justify-between w-full font-semibold text-sm py-2 ${isProducts ? "text-primary" : "text-foreground hover:text-interaction"}`}
             >
               <span>Industries</span>
               <FiChevronDown
@@ -399,7 +399,7 @@ export default function Navbar() {
                     key={href}
                     href={href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block text-sm py-0.5 ${pathname === href ? "text-primary font-semibold" : "text-muted hover:text-primary"}`}
+                    className={`block text-sm py-0.5 ${pathname === href ? "text-primary font-semibold" : "text-muted hover:text-interaction"}`}
                   >
                     {label}
                   </Link>
@@ -412,7 +412,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setOpenMobileSection(openMobileSection === "services" ? null : "services")}
-              className={`flex items-center justify-between w-full font-semibold text-sm py-2 ${isServices ? "text-primary" : "text-foreground hover:text-primary"}`}
+              className={`flex items-center justify-between w-full font-semibold text-sm py-2 ${isServices ? "text-primary" : "text-foreground hover:text-interaction"}`}
               aria-expanded={openMobileSection === "services"}
             >
               <span>Services</span>
@@ -428,7 +428,7 @@ export default function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block text-sm py-0.5 ${pathname === item.href ? "text-primary font-semibold" : "text-muted hover:text-primary"}`}
+                    className={`block text-sm py-0.5 ${pathname === item.href ? "text-primary font-semibold" : "text-muted hover:text-interaction"}`}
                   >
                     {item.label}
                   </Link>
@@ -441,7 +441,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setOpenMobileSection(openMobileSection === "contact" ? null : "contact")}
-              className={`flex items-center justify-between w-full font-semibold text-sm py-2 ${isContact ? "text-primary" : "text-foreground hover:text-primary"}`}
+              className={`flex items-center justify-between w-full font-semibold text-sm py-2 ${isContact ? "text-primary" : "text-foreground hover:text-interaction"}`}
             >
               <span>Contact</span>
               <FiChevronDown
@@ -461,7 +461,7 @@ export default function Navbar() {
                     key={href}
                     href={href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`block text-sm py-0.5 ${pathname === href ? "text-primary font-semibold" : "text-muted hover:text-primary"}`}
+                    className={`block text-sm py-0.5 ${pathname === href ? "text-primary font-semibold" : "text-muted hover:text-interaction"}`}
                   >
                     {label}
                   </Link>

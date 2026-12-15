@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FIXED_PLAN_PRICE_PKR } from "@/lib/pricing";
 
 export const SITE_URL = "https://diginizam.com";
 
@@ -134,11 +135,11 @@ export const organizationJsonLd = {
       offers: {
         "@type": "Offer",
         name: "Single Branch",
-        description: "Software only (hardware not included): 1 branch, 2 staff accounts, multiple tables, products, and maintenance and support.",
+        description: "Software only (hardware not included): 1 branch, up to 2 users, multiple tables, products, maintenance and support, and no installation fee.",
         url: `${SITE_URL}/pricing`,
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          price: 10000,
+          price: FIXED_PLAN_PRICE_PKR,
           priceCurrency: "PKR",
           unitCode: "MON",
           referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },

@@ -68,7 +68,7 @@ const Industries = () => {
                 href={`/products/${industry.path}`}
                 className="block h-full rounded-2xl p-5 bg-surface border border-surface-border hover:border-primary transition-colors group focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4"
               >
-                <h3 className="type-card-title text-foreground group-hover:text-primary flex items-center justify-between gap-3">
+                <h3 className="type-card-title text-foreground group-hover:text-interaction flex items-center justify-between gap-3">
                   {industry.name}<FiArrowUpRight aria-hidden="true" className="shrink-0 text-primary" />
                 </h3>
                 <p className="type-body text-muted mt-2">{industry.desc}</p>
@@ -99,7 +99,7 @@ const Industries = () => {
               <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-all">
                 {feature.icon}
               </div>
-              <h3 className="type-card-title text-foreground group-hover:text-primary transition-colors">
+              <h3 className="type-card-title text-foreground group-hover:text-interaction transition-colors">
                 {feature.title}
               </h3>
               <p className="type-body text-muted mt-2">{feature.desc}</p>

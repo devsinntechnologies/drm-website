@@ -217,7 +217,7 @@ export const snookerBlog1: BlogPost = {
     {
       type: "cta",
       title: "See DigiNizam running your club",
-      body: "Book a DigiNizam demo with your table list, your game rates and one busy evening in mind. The team will walk through sessions, billing, credit, expenses and reports for your setup. A single club costs Rs 10,000 per month; more branches get a custom price.",
+      body: "Book a DigiNizam demo with your table list, your game rates and one busy evening in mind. The team will walk through sessions, billing, credit, expenses and reports for your setup. A single club costs Rs. 9,999 per month; more branches get a custom price.",
       links: [{ href: "/demo", label: "DigiNizam demo" }],
       buttonLabel: "Book a demo",
       href: "/demo",

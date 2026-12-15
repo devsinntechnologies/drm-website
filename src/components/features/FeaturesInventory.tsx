@@ -96,7 +96,7 @@ const FeaturesInventory = () => {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-base font-extrabold text-foreground mb-1 group-hover:text-primary transition-colors">
+                    <h3 className="text-base font-extrabold text-foreground mb-1 group-hover:text-interaction transition-colors">
                       {point.title}
                     </h3>
                     <p className="text-sm text-muted leading-relaxed font-medium">{point.desc}</p>

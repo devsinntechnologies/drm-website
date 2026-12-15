@@ -29,7 +29,7 @@ export const blog4: BlogPost = {
     {
       type: "paragraphs",
       paragraphs: [
-        "POS software prices vary by provider and the setup a business needs. Compare written quotations for the same requirements rather than assuming a headline software charge is the total cost. DigiNizam publishes one fixed plan, Rs 10,000 per month for a single branch, and agrees a custom price after a demo for larger setups.",
+        "POS software prices vary by provider and the setup a business needs. Compare written quotations for the same requirements rather than assuming a headline software charge is the total cost. DigiNizam publishes one fixed plan, Rs. 9,999 per month for a single branch, and agrees a custom price after a demo for larger setups.",
       ],
     },
     { type: "heading", level: 2, text: "What should a POS quote include?" },
@@ -74,7 +74,7 @@ export const blog4: BlogPost = {
         {
           question: "Does DigiNizam have fixed monthly plans?",
           answer:
-            "Yes. The Single Branch plan is Rs 10,000 per month for one branch, with 2 staff accounts, multiple tables, products, and maintenance and support included. More branches, more staff or custom features get a custom price after a demo.",
+            "Yes. The Single Branch plan is Rs. 9,999 per month for one branch, with up to 2 users, multiple tables, products, and maintenance and support included. More branches, more staff or custom features get a custom price after a demo.",
         },
         {
           question: "Is hardware included in the software quote?",

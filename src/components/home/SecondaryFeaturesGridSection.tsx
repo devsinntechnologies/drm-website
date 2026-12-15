@@ -46,7 +46,7 @@ export default function SecondaryFeaturesGridSection() {
                     className: "w-6 h-6 text-primary group-hover:text-white transition-all"
                   })}
                 </div>
-                <h3 className="text-xl font-black text-foreground mb-3 group-hover:text-primary transition-colors">{item.title}</h3>
+                <h3 className="text-xl font-black text-foreground mb-3 group-hover:text-interaction transition-colors">{item.title}</h3>
                 <p className="text-xs font-normal text-muted leading-relaxed">
                   {item.desc}
                 </p>

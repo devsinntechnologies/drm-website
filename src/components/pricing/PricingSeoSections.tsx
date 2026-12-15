@@ -5,7 +5,7 @@ import SectionHeader from "@/components/common/SectionHeader";
 const sections = [
   {
     "title": "What Is Included",
-    "body": "The Single Branch plan includes 1 branch, 2 staff accounts, multiple tables, products, and maintenance and support. It covers software only; hardware is not included.",
+    "body": "The Single Branch plan includes 1 branch, up to 2 users, multiple tables, products, and maintenance and support. It covers software only; hardware is not included.",
     "href": "/features",
     "linkLabel": "POS and inventory features"
   },
@@ -36,7 +36,7 @@ export default function PricingSeoSections() {
         align="center"
         label="How pricing works"
         title="What You Pay For"
-        description="Rs 10,000 per month for a single branch, or a custom price for larger setups. Start with a free demo either way."
+        description="Rs. 9,999 per month for a single branch, or a custom price for larger setups. Start with a free demo either way."
       />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-5xl mx-auto">
         {sections.map((section) => (
