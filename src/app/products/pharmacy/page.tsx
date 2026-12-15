@@ -6,6 +6,7 @@ import SectionCopy from "@/components/common/SectionCopy";
 import IndustryContextLinks from "@/components/common/IndustryContextLinks";
 import SeoFaq from "@/components/seo/SeoFaq";
 import { pageMetadata, type FaqItem } from "@/lib/seo";
+import { PRICE_SUMMARY } from "@/lib/pricing";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pharmacy POS & Inventory Software | DigiNizam",
@@ -89,7 +90,7 @@ export default function PharmacySolutionPage() {
       cta={{
         title: "Review DigiNizam for Your Pharmacy",
         description:
-          "Book a demo to review billing, item records and stock requirements for your pharmacy. Pricing is discussed after the demo, once requirements are understood.",
+          `Book a demo to review billing, item records and stock requirements for your pharmacy. Pricing: ${PRICE_SUMMARY}.`,
         primaryCtaLabel: "Book a Demo",
       }}
     />

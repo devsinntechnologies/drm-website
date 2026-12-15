@@ -264,11 +264,13 @@ try {
   await formPage.goto(base + "/demo", { waitUntil: "networkidle" });
   const form = formPage.locator("form");
   const submit = form.getByRole("button", { name: "Book free demo", exact: true });
-  assert.equal(await formPage.locator("#city").getAttribute("placeholder"), "Your city");
-  assert.equal(await formPage.locator("#user_phone").getAttribute("placeholder"), "Include country code");
+  // Lahore ad campaigns: city defaults to Lahore, phone placeholder is a local number.
+  assert.equal(await formPage.locator("#city").inputValue(), "Lahore");
+  assert.equal(await formPage.locator("#user_phone").getAttribute("placeholder"), "0300 1234567");
   await submit.click();
   assert.equal(sends, 0);
   assert.equal(await form.evaluate((el) => el.checkValidity()), false);
+  await formPage.locator("#business_type").selectOption("snooker");
   await formPage.locator("#user_name").fill("Controlled QA business");
   await formPage.locator("#city").fill("London");
   await formPage.locator("#user_email").fill("invalid");

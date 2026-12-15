@@ -10,6 +10,7 @@ import IndustryContextLinks from "@/components/common/IndustryContextLinks";
 import SeoFaq from "@/components/seo/SeoFaq";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqJsonLd, type FaqItem } from "@/lib/seo";
+import { PRICE_SUMMARY } from "@/lib/pricing";
 
 const manufacturingFaqs: FaqItem[] = [
   {
@@ -151,7 +152,7 @@ export default function ManufacturingPageContent() {
 
       <SiteCTA
         title="Review DigiNizam for Your Inventory Workflow"
-        description="Book a demo to review material records, stock locations, purchasing and invoicing. Pricing is discussed after the demo, once requirements are understood."
+        description={`Book a demo to review material records, stock locations, purchasing and invoicing. Pricing: ${PRICE_SUMMARY}.`}
         primaryCtaLabel="Book a Demo"
       />
       <ProductClientele bgLight={true} />

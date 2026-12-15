@@ -10,6 +10,7 @@ import IndustryContextLinks from "@/components/common/IndustryContextLinks";
 import SeoFaq from "@/components/seo/SeoFaq";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqJsonLd, type FaqItem } from "@/lib/seo";
+import { PRICE_SUMMARY } from "@/lib/pricing";
 
 const salonFaqs: FaqItem[] = [
   {
@@ -153,7 +154,7 @@ export default function SalonPageContent() {
 
       <SiteCTA
         title="Review DigiNizam for Your Salon"
-        description="Book a demo to review service billing, retail product inventory and reports. Pricing is discussed after the demo, once requirements are understood."
+        description={`Book a demo to review service billing, retail product inventory and reports. Pricing: ${PRICE_SUMMARY}.`}
         primaryCtaLabel="Book a Demo"
       />
       <ProductClientele bgLight={true} />

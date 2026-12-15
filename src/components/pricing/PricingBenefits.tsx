@@ -21,12 +21,12 @@ const benefits = [
   {
     icon: FiRefreshCw,
     title: "Month-End Invoices",
-    desc: "DigiNizam uses month-end invoices; confirm the exact terms when agreeing on pricing.",
+    desc: "DigiNizam uses month-end invoices; confirm the exact terms in your agreement.",
   },
   {
     icon: FiShield,
     title: "Hardware Requirements",
-    desc: "Confirm hardware separately from software. Ask whether terminals, receipt printers, scanners or other devices are included.",
+    desc: "Prices cover software only. PCs, terminals, receipt printers, scanners and other devices are not included; check compatible devices during the demo.",
   },
   {
     icon: FiHeadphones,

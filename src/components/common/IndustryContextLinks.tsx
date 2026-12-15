@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { PRICE_SUMMARY } from "@/lib/pricing";
 
 const linkClass = "text-primary font-semibold hover:underline";
 
@@ -64,9 +65,9 @@ export default function IndustryContextLinks({
       <p>
         See{" "}
         <Link href="/pricing" className={linkClass}>
-          how DigiNizam pricing is agreed
-        </Link>{" "}
-        after the demo and requirements discussion.
+          DigiNizam pricing
+        </Link>
+        : {PRICE_SUMMARY}.
       </p>
       {guides.length > 0 ? (
         <p>

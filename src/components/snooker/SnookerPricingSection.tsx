@@ -1,6 +1,6 @@
 import Button from "@/components/ui/Button";
 import SectionShell from "@/components/common/SectionShell";
-import { PHONE_WHATSAPP } from "@/lib/contact";
+import { PHONE_WHATSAPP, demoHref } from "@/lib/contact";
 import {
   LuArrowUpRight,
   LuCarFront,
@@ -44,7 +44,7 @@ const whatsappUrl = `https://wa.me/${PHONE_WHATSAPP}?text=${encodeURIComponent(
 
 export default function SnookerPricingSection() {
   return (
-    <SectionShell tone="background" className={styles.pricingSection}>
+    <SectionShell tone="background" id="pricing" className={styles.pricingSection}>
       <div className={styles.pricingIntro}>
         <span className="section-label">Snooker Club Software Pricing</span>
         <h2 className="type-section-heading text-foreground tracking-tight">
@@ -76,10 +76,10 @@ export default function SnookerPricingSection() {
           </ul>
 
           <div className={styles.pricingActions}>
-            <Button href="/demo" size="lg" fullWidth>
+            <Button href={demoHref("snooker")} size="lg" fullWidth>
               Book a Free Demo
             </Button>
-            <Button href={whatsappUrl} variant="secondary" size="lg" fullWidth>
+            <Button href={whatsappUrl} variant="secondary" size="lg" fullWidth data-track="pricing-custom">
               Contact for Custom Pricing <LuArrowUpRight aria-hidden="true" />
             </Button>
           </div>
@@ -127,7 +127,7 @@ export default function SnookerPricingSection() {
 
           <p className={styles.customPricingNote}>
             <strong>More than 10 tables per branch?</strong>{" "}
-            <a href={whatsappUrl}>Contact us for customized pricing.</a>
+            <a href={whatsappUrl} data-track="pricing-custom">Contact us for customized pricing.</a>
           </p>
 
           <div className={styles.modulesHeading}>

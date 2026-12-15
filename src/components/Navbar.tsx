@@ -84,6 +84,30 @@ export default function Navbar() {
     pathname.startsWith("/privacy") ||
     pathname.startsWith("/blog");
 
+  // Ad landing pages (/lp/*): logo and one contact action only, so paid
+  // visitors are not pulled into the full site menu.
+  if (pathname.startsWith("/lp/")) {
+    return (
+      <>
+      <header className="fixed top-0 left-0 right-0 z-[200] w-full bg-surface/98 backdrop-blur-md border-b border-surface-border/50 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 py-2 flex items-center justify-between">
+          <Logo priority className="h-8 sm:h-9 w-auto" />
+          <a
+            href={`tel:${PHONE_TEL}`}
+            data-track="lp-header"
+            className="flex items-center gap-2 rounded-xl px-3 py-2 bg-primary/5 hover:bg-primary/10 text-sm font-semibold text-foreground"
+          >
+            <FiPhoneCall size={15} className="text-primary" />
+            <span>{PHONE_DISPLAY}</span>
+          </a>
+        </div>
+      </header>
+      {/* Same spacer as the full header below, so page content starts in the same place. */}
+      <div aria-hidden className="h-14 sm:h-[60px] shrink-0" />
+      </>
+    );
+  }
+
   return (
     <>
       <header

@@ -10,6 +10,7 @@ import IndustryContextLinks from "@/components/common/IndustryContextLinks";
 import SeoFaq from "@/components/seo/SeoFaq";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqJsonLd, type FaqItem } from "@/lib/seo";
+import { PRICE_SUMMARY } from "@/lib/pricing";
 
 const toysFaqs: FaqItem[] = [
   {
@@ -171,7 +172,7 @@ export default function ToysPageContent() {
 
       <SiteCTA
         title="Review DigiNizam for Your Toy Store"
-        description="Book a demo to review your toy catalogue, sales, stock and seasonal discount requirements. Pricing is discussed after the demo, once requirements are understood."
+        description={`Book a demo to review your toy catalogue, sales, stock and seasonal discount requirements. Pricing: ${PRICE_SUMMARY}.`}
         primaryCtaLabel="Book a Demo"
       />
       <ProductClientele bgLight={true} />
