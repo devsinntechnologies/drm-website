@@ -97,7 +97,7 @@ export default function HeroSection() {
               </Button>
               <a
                 href={`tel:${PHONE_TEL}`}
-                className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[var(--radius-btn)] text-sm font-semibold border border-white/15 bg-white/[0.04] text-white hover:border-white/30 hover:bg-white/[0.08] transition-all"
+                className="motion-button inline-flex items-center justify-center gap-2 h-12 px-6 rounded-[var(--radius-btn)] text-sm font-semibold border border-white/15 bg-white/[0.04] text-white hover:border-white/30 hover:bg-white/[0.08]"
               >
                 <FiPhone className="w-4 h-4 text-secondary" />
                 {PHONE_DISPLAY}

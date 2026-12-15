@@ -58,7 +58,7 @@ export default function AboutValues() {
                 <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3.5 group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
                   {item.icon}
                 </div>
-                <h3 className="text-lg font-bold text-foreground mb-1.5 group-hover:text-primary transition-colors">{item.title}</h3>
+                <h3 className="text-lg font-bold text-foreground mb-1.5 group-hover:text-interaction transition-colors">{item.title}</h3>
                 <p className="text-xs md:text-sm text-muted leading-relaxed font-normal">
                   {item.description}
                 </p>

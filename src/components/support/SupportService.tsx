@@ -89,7 +89,7 @@ const SupportService = () => {
                   {service.icon}
                 </motion.div>
 
-                <h3 className="text-base font-extrabold text-foreground mb-4 group-hover:text-primary transition-colors">{service.title}</h3>
+                <h3 className="text-base font-extrabold text-foreground mb-4 group-hover:text-interaction transition-colors">{service.title}</h3>
                 <p className="text-base text-muted leading-relaxed font-bold mb-4">{service.desc}</p>
 
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">

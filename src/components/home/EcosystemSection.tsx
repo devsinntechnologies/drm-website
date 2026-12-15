@@ -101,7 +101,7 @@ const EcosystemSection: React.FC = () => {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg font-black text-foreground mb-2 group-hover:text-primary transition-colors duration-200">
+                <h3 className="text-lg font-black text-foreground mb-2 group-hover:text-interaction transition-colors duration-200">
                   {mod.title}
                 </h3>
 
@@ -115,7 +115,7 @@ const EcosystemSection: React.FC = () => {
               <div>
                 <Link
                   href={`/products#${mod.title.toLowerCase().replace(/ /g, "-")}`}
-                  className="inline-flex items-center text-xs font-black text-primary hover:text-primary-hover tracking-wider uppercase gap-1 group-hover:translate-x-1 transition-transform"
+                  className="inline-flex items-center text-xs font-black text-primary hover:text-interaction tracking-wider uppercase gap-1 group-hover:translate-x-1 transition-transform"
                 >
                   Learn More <span>→</span>
                 </Link>

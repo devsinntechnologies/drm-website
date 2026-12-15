@@ -4,7 +4,7 @@ import SiteCTA from "@/components/common/SiteCTA";
 import StickyDemoBar from "@/components/common/StickyDemoBar";
 import { demoHref, whatsappUrl } from "@/lib/contact";
 import { PRICE_SHORT } from "@/lib/pricing";
-import PricingCards from "@/components/pricing/PricingCards";
+import SnookerPricingSection from "@/components/snooker/SnookerPricingSection";
 import { pageMetadata } from "@/lib/seo";
 
 /**
@@ -30,15 +30,10 @@ export default function SnookerAdLandingPage() {
         text="Choose a table, follow the game timer and issue the receipt when play ends. Add canteen items to the same bill, and review the day’s sales, expenses and udhar."
       />
       <GameWalkthrough showGuides={false} />
-      <PricingCards
-        type="snooker"
-        tone="surface"
-        title="One price for your club"
-        description="A fixed monthly price for a single club. More branches or custom needs get a custom price."
-      />
+      <SnookerPricingSection />
       <SiteCTA
         title="Book a free demo for your club"
-        description={`Our Lahore-based team will call or WhatsApp you to set up the demo. ${PRICE_SHORT} for a single branch, or a custom price for more.`}
+        description={`Our Lahore-based team will call or WhatsApp you to set up the demo. ${PRICE_SHORT} per branch, or a custom price for more than 10 tables.`}
         primaryCtaLabel="Book a Snooker Demo"
         primaryHref={demoHref("snooker")}
         secondaryHref={whatsappUrl("snooker")}

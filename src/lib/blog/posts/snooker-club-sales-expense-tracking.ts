@@ -231,7 +231,7 @@ export const snookerBlog3: BlogPost = {
     {
       type: "cta",
       title: "See your club's numbers in one place",
-      body: "Bring last month's sales, expenses and a typical credit customer to a DigiNizam demo. The team will show how sessions, snacks and drinks, credit, expenses and daily closing come together in reports for your club. A single club costs Rs 10,000 per month; more branches get a custom price.",
+      body: "Bring last month's sales, expenses and a typical credit customer to a DigiNizam demo. The team will show how sessions, snacks and drinks, credit, expenses and daily closing come together in reports for your club. A single club costs Rs. 9,999 per month; more branches get a custom price.",
       links: [{ href: "/demo", label: "DigiNizam demo" }],
       buttonLabel: "Book a demo",
       href: "/demo",

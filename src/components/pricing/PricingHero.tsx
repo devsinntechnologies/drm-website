@@ -7,7 +7,7 @@ export default function PricingHero() {
     <PageHero
       label="POS software pricing"
       title="POS Software Pricing"
-      description="Rs 10,000 per month for a single branch, with maintenance and support included. More branches or custom needs get a custom price."
+      description="Rs. 9,999 per month for a single branch, with maintenance and support included. More branches or custom needs get a custom price."
     />
   );
 }

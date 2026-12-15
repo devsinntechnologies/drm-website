@@ -1,7 +1,12 @@
 .figure { width: 100%; min-width: 0; max-width: 760px; margin-inline: auto; container-type: inline-size; }
 .figureStandard { max-width: 560px; }
 .figureLarge { max-width: 640px; }
-.screen { padding: 12px; border: 1px solid var(--surface-border); border-radius: 16px; background: #f5f6fa; overflow: hidden; }
+.screen { border: 1px solid var(--surface-border); border-radius: 16px; background: #f5f6fa; overflow: hidden; }
+.browserToolbar { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 14px; border-bottom: 1px solid rgb(8 22 45 / 10%); color: #586785; background: #fff; font-size: .7rem; font-weight: 500; }
+.browserDots { display: flex; gap: 5px; }
+.browserDots span { width: 8px; height: 8px; border-radius: 50%; background: #d9deea; }
+.screenContent { min-width: 0; padding: 12px; }
+.screenshotTrigger { border-radius: 5px; overflow: hidden; }
 .imageWithHighlights { position: relative; }
 .screen img { display: block; border-radius: 5px; }
 .caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; padding: 14px 2px 0; font-size: .875rem; line-height: 1.65; color: var(--muted); }
@@ -10,19 +15,18 @@
 .enlarge:focus-visible, .tab:focus-visible, .lessonLink:focus-visible { outline: 3px solid var(--secondary); outline-offset: 4px; }
 .enlarge { border: 0; padding: 0; background: transparent; font: inherit; cursor: pointer; }
 .imageDialog { width: min(96vw, 1800px); max-width: none; max-height: 96dvh; padding: 14px; overflow: hidden; border: 1px solid #3a4153; border-radius: 14px; color: #f8fafc; background: #101521; }
-.imageDialog::backdrop { background: rgb(5 9 18 / 88%); }
 .dialogBar { display: flex; align-items: start; justify-content: space-between; gap: 18px; padding: 0 0 12px; }
 .dialogBar p { margin: 0; font-size: .9rem; line-height: 1.5; color: #d4d9e4; }
 .dialogActions { display: flex; flex: 0 0 auto; gap: 8px; }
 .dialogClose { flex: 0 0 auto; border: 1px solid #8991a1; border-radius: 999px; padding: 6px 14px; color: #fff; background: transparent; font-weight: 600; cursor: pointer; }
-.dialogClose:focus-visible { outline: 3px solid #ff8a38; outline-offset: 3px; }
+.dialogClose:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
 .imageViewport { max-height: calc(96dvh - 76px); overflow: auto; overscroll-behavior: contain; }
 .fullImage { display: block; width: auto; max-width: min(100%, 1770px); max-height: calc(96dvh - 76px); margin: auto; object-fit: contain; }
 .zoomedImage { width: auto; max-width: none; max-height: none; margin: 0; }
 .mobileCrops { display: none; }
 .smallCrop { max-width: 180px; }
-.markedCrops img { border: 2px solid #0055ff !important; }
-.detailCrop { max-width: 218px; margin: 14px 0 0 auto; border: 2px solid #0055ff; border-radius: 10px; overflow: hidden; }
+.markedCrops img { border: 2px solid var(--primary) !important; }
+.detailCrop { max-width: 218px; margin: 14px 0 0 auto; border: 2px solid var(--primary); border-radius: 10px; overflow: hidden; }
 .hero { padding: 44px 0 40px; background: linear-gradient(120deg, var(--background) 40%, var(--primary-soft)); border-bottom: 1px solid var(--surface-border); }
 .heroGrid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 48px; align-items: center; }
 .hero h1 { font-size: clamp(2.1rem, 3.8vw, 3.35rem); line-height: 1.13; margin: 12px 0 20px; }
@@ -69,12 +73,87 @@
 .lessonLink { flex-shrink: 0; color: var(--primary); font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }
 .lessonGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .lessonGrid > *, .lessonMedia { width: 100%; min-width: 0; }
-.instructions { padding-left: 1.35rem !important; margin-top: 0 !important; }
-.instructions li { color: var(--muted); font-size: 1rem !important; line-height: 1.8 !important; margin-bottom: 14px !important; padding-left: 4px; }
+.instructions { padding-left: 0 !important; margin-top: 0 !important; list-style: none; }
+.instructions li { display: flex; align-items: flex-start; gap: 12px; color: var(--muted); font-size: 1rem !important; line-height: 1.8 !important; margin-bottom: 14px !important; padding-left: 0; }
+.instructions li > span:last-child { min-width: 0; padding-top: 1px; }
+.instructions .guide-step-badge--lesson { flex: 0 0 2rem; width: 2rem; height: 2rem; margin-top: 1px; border-radius: 9999px; color: var(--primary); background: var(--primary-soft); font-size: .875rem; font-weight: 600; line-height: 1; }
 .outcome { color: var(--foreground) !important; font-size: 1rem !important; padding: 14px 16px; background: var(--primary-soft); border-radius: 10px; }
 .lesson .caption, .lesson .caption span { font-size: .875rem !important; }
 .lessonMedia { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .smallMedia { max-width: 400px; }
+
+.pricingSection {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background:
+    radial-gradient(740px circle at 10% 0%, color-mix(in srgb, var(--primary) 5%, transparent), transparent 60%),
+    var(--background);
+}
+.pricingIntro { max-width: 720px; margin: 0 auto 30px; text-align: center; }
+.pricingIntro h2 { margin-top: 8px; }
+.pricingIntro p { margin-inline: auto; }
+.pricingGrid { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 20px; align-items: start; max-width: 1120px; margin-inline: auto; }
+.planCard, .includedCard { min-width: 0; border: 1px solid var(--surface-border); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-card); }
+.planCard { display: flex; flex-direction: column; padding: clamp(22px, 3vw, 30px); border-color: color-mix(in srgb, var(--primary) 25%, var(--surface-border)); }
+.planTop { border-bottom: 1px solid var(--surface-border); padding-bottom: 20px; }
+.planName { margin: 0 0 6px; color: var(--foreground); font-size: 1.35rem; }
+.planDescription { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+.priceLine { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 22px 0 0; color: var(--foreground); }
+.price { font-size: clamp(3rem, 5.2vw, 3.9rem); line-height: 1; letter-spacing: -.055em; font-weight: 700; white-space: nowrap; }
+.pricePeriod { color: var(--foreground); font-size: 1.05rem; line-height: 1.4; font-weight: 700; }
+.benefitList { display: grid; gap: 10px; margin: 18px 0 20px; padding: 0; list-style: none; }
+.benefitList li { display: flex; align-items: flex-start; gap: 9px; color: var(--foreground); font-size: .95rem; line-height: 1.55; }
+.benefitList svg { flex: 0 0 17px; margin-top: 2px; color: var(--primary); }
+.pricingActions { display: grid; gap: 10px; }
+.pricingActions a { padding-inline: 12px; font-size: .86rem; letter-spacing: 0; }
+.pricingActions a svg { flex: 0 0 16px; width: 16px; height: 16px; }
+.customPricingText { margin: 0; padding-top: 18px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.includedCard { padding: clamp(21px, 3vw, 28px); }
+.includedHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.includedEyebrow { display: block; margin-bottom: 4px; color: var(--primary); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.includedHeading h3 { margin: 0; color: var(--foreground); font-size: 1.4rem; }
+.subscriptionDetails { display: grid; margin: 0; border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--surface-border)); border-radius: 13px; overflow: hidden; background: color-mix(in srgb, var(--primary) 3%, var(--surface)); }
+.detailRow { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 14px; padding: 12px 15px; }
+.detailRow + .detailRow { border-top: 1px solid color-mix(in srgb, var(--surface-border) 75%, transparent); }
+.detailRow dt { color: var(--muted); font-size: .9rem; line-height: 1.45; font-weight: 600; }
+.detailRow dd { margin: 0; color: var(--foreground); font-size: 1rem; line-height: 1.45; font-weight: 700; text-align: right; }
+.customPricingNote { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 0; border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--surface-border)); border-radius: 11px; padding: 11px 13px; color: var(--foreground); background: color-mix(in srgb, var(--primary) 5%, var(--surface)); font-size: .9rem; line-height: 1.5; }
+.customPricingNote strong { font-weight: 700; }
+.customPricingNote a { color: var(--primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.customPricingNote a:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+.modulesHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0 12px; }
+.modulesHeading h4 { margin: 0; color: var(--foreground); font-size: 1.1rem; }
+.modulesHeading span { flex: 0 0 auto; color: var(--muted); font-size: .82rem; font-weight: 600; }
+.moduleList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.moduleItem { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 48px; border: 1px solid color-mix(in srgb, var(--surface-border) 70%, transparent); border-radius: 11px; padding: 8px 10px; color: var(--foreground); font-size: .87rem; line-height: 1.45; }
+.moduleIcon { display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border-radius: 9px; color: var(--primary); background: var(--primary-soft); }
+.moduleIcon svg { width: 16px; height: 16px; }
+.offlineNote { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; border: 1px solid color-mix(in srgb, var(--secondary) 34%, var(--surface-border)); border-radius: 13px; padding: 14px; background: color-mix(in srgb, var(--secondary) 7%, var(--surface)); }
+.offlineIcon { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 1px; color: var(--primary); }
+.offlineNote h4 { margin: 0; color: var(--foreground); font-size: .95rem; }
+.offlineNote p { margin: 4px 0 0; color: var(--muted); font-size: .87rem; line-height: 1.6; }
+.hardwareNote { display: flex; align-items: flex-start; gap: 10px; width: 100%; margin: 18px 0 0; border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--surface-border)); border-radius: 12px; padding: 12px; color: var(--muted); background: color-mix(in srgb, var(--primary) 4%, var(--surface)); }
+.hardwareNote svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; color: var(--primary); }
+.hardwareNote p { margin: 0; font-size: .87rem; line-height: 1.6; }
+.hardwareNote strong { color: var(--foreground); }
+
+@media (max-width: 900px) {
+  .pricingGrid { grid-template-columns: minmax(0, 1fr); max-width: 700px; }
+  .planCard { order: 0; }
+  .includedCard { order: 1; }
+  .hardwareNote { max-width: 700px; }
+}
+@media (max-width: 639px) {
+  .pricingSection { padding-block: 2.5rem; }
+  .pricingIntro { margin-bottom: 22px; text-align: left; }
+  .pricingIntro h2 { font-size: 1.75rem; }
+  .pricingIntro p { margin-inline: 0; }
+  .detailRow { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .detailRow dd { text-align: left; }
+  .moduleList { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .moduleItem { min-height: 44px; }
+  .hardwareNote { padding: 12px; }
+}
+
 @container (max-width: 600px) {
 }
 @media (max-width: 1023px) {
@@ -94,7 +173,8 @@
   .actions { margin: 20px 0; gap: 16px; }
   .hero > div { padding-inline: 16px; }
   .featureContainer { width: calc(100% + 16px); margin-inline: -8px; }
-  .screen { padding: 8px; border-radius: 12px; }
+  .screen { border-radius: 12px; }
+  .screenContent { padding: 8px; }
   .featureList { gap: 16px; }
   .feature, .featureReverse, .featureLarge, .featureLarge.featureReverse { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "media"; gap: 18px; padding: 26px 0; }
   .featureCopy h3 { font-size: 1.35rem; }
