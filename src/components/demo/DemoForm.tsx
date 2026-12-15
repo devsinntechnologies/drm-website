@@ -13,6 +13,7 @@ import { sendEmailForm } from "@/lib/emailjs";
 import { DEMO_SUCCESS_PATH, markDemoFormSuccess } from "@/lib/form-success";
 import { leadTypeFromPath, whatsappUrl, type LeadType } from "@/lib/contact";
 import { attributionLines, readAttribution } from "@/lib/tracking";
+import { deliverLead, submitLead } from "@/lib/leads";
 
 const perks = [
   "Live POS & inventory walkthrough",
@@ -108,7 +109,20 @@ export default function DemoForm() {
     setLoading(true);
     setErrorMsg("");
 
-    sendEmailForm(currentForm)
+    const portal = submitLead({
+      form: "demo",
+      name: business,
+      business_name: business,
+      business_type: typeLabel,
+      size: size || undefined,
+      city: city || undefined,
+      phone,
+      email: email || undefined,
+      subject: `Demo Request - ${typeLabel}`,
+      message: messageField?.value || "Requested a free DigiNizam demo walkthrough.",
+    });
+
+    deliverLead(sendEmailForm(currentForm), portal)
       .then(() => {
         markDemoFormSuccess();
         window.location.replace(DEMO_SUCCESS_PATH);
