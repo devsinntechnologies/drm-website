@@ -14,6 +14,7 @@ import { DEMO_SUCCESS_PATH, markDemoFormSuccess } from "@/lib/form-success";
 import { leadTypeFromPath, whatsappUrl, type LeadType } from "@/lib/contact";
 import { attributionLines, readAttribution } from "@/lib/tracking";
 import { deliverLead, submitLead } from "@/lib/leads";
+import { rememberPendingLead } from "@/lib/lead-questions";
 
 const perks = [
   "Live POS & inventory walkthrough",
@@ -27,13 +28,6 @@ const BUSINESS_TYPES: { value: LeadType; label: string }[] = [
   { value: "restaurant", label: "Restaurant / café" },
   { value: "other", label: "Other business" },
 ];
-
-/** The size question depends on the business: tables for clubs, branches for restaurants. */
-const SIZE_QUESTION: Record<LeadType, { label: string; options: string[] }> = {
-  snooker: { label: "Number of tables", options: ["1 - 4 tables", "5 - 10 tables", "11+ tables"] },
-  restaurant: { label: "Number of branches", options: ["1 branch", "2 - 3 branches", "4+ branches"] },
-  other: { label: "Daily sales / orders", options: ["0 - 50", "50 - 200", "200+"] },
-};
 
 function isLeadType(value: string | null): value is LeadType {
   return value === "snooker" || value === "restaurant" || value === "other";
@@ -64,7 +58,6 @@ export default function DemoForm() {
     if (initial) setBusinessType(initial);
   }, []);
 
-  const sizeQuestion = SIZE_QUESTION[businessType || "other"];
   const typeLabel = BUSINESS_TYPES.find((t) => t.value === businessType)?.label;
 
   const sendDemoRequest = (e: React.FormEvent<HTMLFormElement>) => {
@@ -73,14 +66,13 @@ export default function DemoForm() {
     if (!currentForm || loading) return;
 
     const data = new FormData(currentForm);
-    const business = String(data.get("user_name") || "").trim();
+    const business = String(data.get("business_name") || "").trim();
+    const contactName = String(data.get("user_name") || "").trim();
     const city = String(data.get("city") || "").trim();
-    const email = String(data.get("user_email") || "").trim();
     const phone = String(data.get("user_phone") || "").trim();
-    const size = String(data.get("volume") || "").trim();
 
-    if (!businessType || !business || !phone) {
-      setErrorMsg("Please choose your business type and enter your business name and phone / WhatsApp number.");
+    if (!businessType || !business || !contactName || !phone) {
+      setErrorMsg("Please choose your business type and enter your business name, your name and phone / WhatsApp number.");
       return;
     }
     if (phone.replace(/\D/g, "").length < 10) {
@@ -97,10 +89,9 @@ export default function DemoForm() {
         "Requested a free DigiNizam demo walkthrough.",
         `Business type: ${typeLabel}`,
         `Business: ${business}`,
-        `${sizeQuestion.label}: ${size || "not specified"}`,
+        `Contact person: ${contactName}`,
         `City: ${city || "not specified"}`,
         `Phone / WhatsApp: ${phone}`,
-        `Email: ${email || "not given"}`,
         "",
         ...attributionLines(),
       ].join("\n");
@@ -111,19 +102,20 @@ export default function DemoForm() {
 
     const portal = submitLead({
       form: "demo",
-      name: business,
+      name: contactName,
       business_name: business,
       business_type: typeLabel,
-      size: size || undefined,
       city: city || undefined,
       phone,
-      email: email || undefined,
       subject: `Demo Request - ${typeLabel}`,
       message: messageField?.value || "Requested a free DigiNizam demo walkthrough.",
     });
 
     deliverLead(sendEmailForm(currentForm), portal)
-      .then(() => {
+      // Already settled here: the saved lead lets the thank-you page add the visitor's answers.
+      .then(() => portal.catch(() => null))
+      .then((lead) => {
+        if (lead) rememberPendingLead({ ...lead, type: businessType });
         markDemoFormSuccess();
         window.location.replace(DEMO_SUCCESS_PATH);
       })
@@ -200,10 +192,15 @@ export default function DemoForm() {
                 </Select>
               </div>
 
+              <div>
+                <Label htmlFor="business_name">Business name</Label>
+                <Input id="business_name" name="business_name" type="text" placeholder="Your club or restaurant name" autoComplete="organization" required />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="user_name">Business name</Label>
-                  <Input id="user_name" name="user_name" type="text" placeholder="Your club or restaurant name" autoComplete="organization" required />
+                  <Label htmlFor="user_name">Your name</Label>
+                  <Input id="user_name" name="user_name" type="text" placeholder="Full name" autoComplete="name" required />
                 </div>
                 <div>
                   <Label htmlFor="user_phone">Phone / WhatsApp</Label>
@@ -211,25 +208,9 @@ export default function DemoForm() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="volume">{sizeQuestion.label} (optional)</Label>
-                  <Select key={businessType || "other"} id="volume" name="volume" defaultValue="">
-                    <option value="">Select</option>
-                    {sizeQuestion.options.map((option) => (
-                      <option key={option}>{option}</option>
-                    ))}
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="city">City</Label>
-                  <Input id="city" name="city" type="text" defaultValue="Lahore" autoComplete="address-level2" />
-                </div>
-              </div>
-
               <div>
-                <Label htmlFor="user_email">Email (optional)</Label>
-                <Input id="user_email" name="user_email" type="email" placeholder="you@business.com" autoComplete="email" />
+                <Label htmlFor="city">City</Label>
+                <Input id="city" name="city" type="text" defaultValue="Lahore" autoComplete="address-level2" />
               </div>
 
               {errorMsg ? <FieldError>{errorMsg}</FieldError> : null}

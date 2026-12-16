@@ -1,6 +1,7 @@
 import { FiCheckCircle, FiMail, FiPhone, FiClock } from "react-icons/fi";
 import Button from "@/components/ui/Button";
 import SectionShell from "@/components/common/SectionShell";
+import LeadQuestionsCard from "@/components/demo/LeadQuestionsCard";
 
 const nextSteps = [
   {
@@ -34,6 +35,13 @@ export default function ContactThankYouContent() {
         <p className="type-body text-muted mt-4 leading-relaxed max-w-lg mx-auto">
           Your message was sent successfully. Our team will reply using the details you provided.
         </p>
+
+        <div className="mt-8">
+          <LeadQuestionsCard
+            title="Tell us about your business"
+            description="One minute, tap what fits, so we reply with the right setup and price."
+          />
+        </div>
 
         <ul className="mt-10 space-y-3 text-left">
           {nextSteps.map((step) => {
