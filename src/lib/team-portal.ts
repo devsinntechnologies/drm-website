@@ -28,7 +28,19 @@ export type LeadInput = {
   city?: string;
   page_url?: string;
   attribution?: Record<string, string>;
+  /** Answers about the business (see src/lib/lead-questions.ts). */
+  details?: Record<string, string | string[]>;
 };
+
+/** What the thank-you page sends to /api/leads/details. */
+export type LeadDetailsInput = {
+  id: string;
+  token: string;
+  details: Record<string, string | string[]>;
+};
+
+/** The lead the portal saved: its id and the one-time token for adding answers. */
+export type SavedLead = { id: string; token: string };
 
 /** Limits match the backend DTO (CreateContactSubmissionDto). */
 const LIMITS = {
@@ -43,6 +55,8 @@ const LIMITS = {
   city: 100,
   page_url: 500,
 } as const;
+
+const UPSTREAM_TIMEOUT_MS = 8_000;
 
 const OPTIONAL_FIELDS = ["email", "phone", "subject", "business_name", "business_type", "size", "city", "page_url"] as const;
 
@@ -66,6 +80,36 @@ function cleanAttribution(value: unknown): Record<string, string> | undefined {
     if (typeof entry !== "string" || !/^[\w.-]{1,40}$/.test(key)) continue;
     const trimmed = entry.trim().slice(0, 500);
     if (trimmed) out[key] = trimmed;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+const DETAILS_MAX_KEYS = 40;
+const DETAILS_MAX_TEXT = 1000;
+const DETAILS_MAX_LIST = 15;
+const DETAILS_MAX_ITEM = 120;
+
+/** Same rules as the backend's cleanDetails: snake_case keys, a short string or list of short strings. */
+export function cleanDetails(value: unknown): Record<string, string | string[]> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const out: Record<string, string | string[]> = {};
+  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+    if (Object.keys(out).length >= DETAILS_MAX_KEYS) break;
+    if (!/^[a-z][a-z0-9_]{0,39}$/.test(key)) continue;
+    if (typeof entry === "string") {
+      const trimmed = entry.trim().slice(0, DETAILS_MAX_TEXT);
+      if (trimmed) out[key] = trimmed;
+    } else if (Array.isArray(entry)) {
+      const items = [
+        ...new Set(
+          entry
+            .filter((item): item is string => typeof item === "string")
+            .map((item) => item.trim().slice(0, DETAILS_MAX_ITEM))
+            .filter(Boolean),
+        ),
+      ].slice(0, DETAILS_MAX_LIST);
+      if (items.length) out[key] = items;
+    }
   }
   return Object.keys(out).length ? out : undefined;
 }
@@ -96,7 +140,67 @@ export function buildPortalPayload(input: unknown): { ok: true; body: Record<str
 
   const attribution = cleanAttribution(raw.attribution);
   if (attribution) body.attribution = attribution;
+  const details = cleanDetails(raw.details);
+  if (details) body.details = details;
   return { ok: true, body };
+}
+
+/** Checks answers from the thank-you page: the lead id and token from saving, and the answers. */
+export function buildDetailsPayload(
+  input: unknown,
+): { ok: true; id: string; body: { token: string; details: Record<string, string | string[]> } } | { ok: false; error: string } {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return { ok: false, error: "Invalid request." };
+  const raw = input as Record<string, unknown>;
+  const id = typeof raw.id === "string" ? raw.id.trim() : "";
+  const token = typeof raw.token === "string" ? raw.token.trim() : "";
+  if (!/^[\w-]{1,40}$/.test(id) || !/^[\w-]{20,100}$/.test(token)) return { ok: false, error: "Invalid request." };
+  const details = cleanDetails(raw.details);
+  if (!details) return { ok: false, error: "Please answer at least one question." };
+  return { ok: true, id, body: { token, details } };
+}
+
+/** Reads the lead id and token from the portal's answer to POST /public/contact. */
+export function savedLeadFrom(answer: unknown): SavedLead | null {
+  if (!answer || typeof answer !== "object") return null;
+  const { id, detailsToken } = answer as Record<string, unknown>;
+  if (typeof id !== "string" || typeof detailsToken !== "string") return null;
+  if (!/^[\w-]{1,40}$/.test(id) || !/^[\w-]{20,100}$/.test(detailsToken)) return null;
+  return { id, token: detailsToken };
+}
+
+/**
+ * Calls the portal backend from this server with the visitor's IP and the proxy secret (so the
+ * backend rate-limits each visitor on their own). Returns null when the portal is unreachable.
+ */
+export async function callTeamPortal(
+  req: Request,
+  method: "POST" | "PATCH",
+  path: string,
+  body: unknown,
+): Promise<Response | null> {
+  const base = teamPortalBaseUrl();
+  if (!base) return null;
+  const headers = new Headers({ "content-type": "application/json", accept: "application/json" });
+  const ip = trustedClientIp(req.headers);
+  if (ip) {
+    headers.set("x-forwarded-for", ip);
+    headers.set("x-real-ip", ip);
+  }
+  const secret = (process.env.TEAM_PORTAL_PROXY_SECRET || "").trim();
+  if (secret) headers.set("x-proxy-secret", secret);
+  try {
+    return await fetch(`${base}${path}`, {
+      method,
+      headers,
+      body: JSON.stringify(body),
+      cache: "no-store",
+      redirect: "manual",
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+    });
+  } catch (error) {
+    console.error(`[team-portal] ${method} ${path} unreachable:`, error instanceof Error ? error.message : error);
+    return null;
+  }
 }
 
 /**

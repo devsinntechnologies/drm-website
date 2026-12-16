@@ -3,6 +3,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import Button from "@/components/ui/Button";
 import SectionShell from "@/components/common/SectionShell";
 import DemoLeadConversion from "@/components/demo/DemoLeadConversion";
+import LeadQuestionsCard from "@/components/demo/LeadQuestionsCard";
 import { PHONE_DISPLAY, PHONE_TEL, whatsappUrl } from "@/lib/contact";
 
 const nextSteps = [
@@ -39,6 +40,10 @@ export default function ThankYouContent() {
           Your free DigiNizam demo request was sent successfully. Our product team will
           reach out to confirm a time that works for you.
         </p>
+
+        <div className="mt-8">
+          <LeadQuestionsCard />
+        </div>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Button href={whatsappUrl()} variant="primary" size="lg" data-track="thank-you">

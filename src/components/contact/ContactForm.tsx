@@ -5,13 +5,14 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { sendEmailForm } from "@/lib/emailjs";
 import { deliverLead, submitLead } from "@/lib/leads";
+import { rememberPendingLead } from "@/lib/lead-questions";
 import Link from "next/link";
 import { FiMapPin, FiPhone, FiMail, FiSend, FiClock, FiMessageCircle } from "react-icons/fi";
 import Button from "@/components/ui/Button";
 import { Input, Textarea, Select, Label, FieldError } from "@/components/ui/Field";
 import SectionShell from "@/components/common/SectionShell";
 import SectionHeader from "@/components/common/SectionHeader";
-import { PHONE_DISPLAY, PHONE_TEL, PHONE_WHATSAPP } from "@/lib/contact";
+import { PHONE_DISPLAY, PHONE_TEL, PHONE_WHATSAPP, type LeadType } from "@/lib/contact";
 import {
   CONTACT_SUCCESS_PATH,
   CONTACT_SUCCESS_TOKEN_KEY,
@@ -51,6 +52,14 @@ const contactChannels = [
   },
 ];
 
+/** "customer" is an existing DigiNizam customer: no sales questions afterwards. */
+const BUSINESS_TYPES: { value: LeadType | "customer"; label: string }[] = [
+  { value: "snooker", label: "Snooker club" },
+  { value: "restaurant", label: "Restaurant / café" },
+  { value: "other", label: "Other business" },
+  { value: "customer", label: "Already a DigiNizam customer" },
+];
+
 export default function ContactForm() {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
@@ -72,9 +81,12 @@ export default function ContactForm() {
 
     const data = new FormData(form.current);
     const field = (key: string) => String(data.get(key) || "").trim() || undefined;
+    const businessType = BUSINESS_TYPES.find((t) => t.value === field("business_type"));
     const portal = submitLead({
       form: "contact",
       name: field("user_name") || "",
+      business_name: field("business_name"),
+      business_type: businessType?.label,
       email: field("user_email"),
       phone: field("user_phone"),
       subject: field("subject"),
@@ -82,7 +94,12 @@ export default function ContactForm() {
     });
 
     deliverLead(sendEmailForm(form.current), portal)
-      .then(() => {
+      // Already settled here: the saved lead lets the thank-you page add the visitor's answers.
+      .then(() => portal.catch(() => null))
+      .then((lead) => {
+        if (lead && businessType && businessType.value !== "customer") {
+          rememberPendingLead({ ...lead, type: businessType.value });
+        }
         markFormSuccess(CONTACT_SUCCESS_TOKEN_KEY);
         window.location.replace(CONTACT_SUCCESS_PATH);
       })
@@ -180,6 +197,24 @@ export default function ContactForm() {
                 <div>
                   <Label htmlFor="user_email">Work email</Label>
                   <Input id="user_email" type="email" name="user_email" placeholder="you@company.com" required />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="business_type">Business type</Label>
+                  <Select id="business_type" name="business_type" defaultValue="">
+                    <option value="">Select (optional)</option>
+                    {BUSINESS_TYPES.map((type) => (
+                      <option key={type.value} value={type.value}>
+                        {type.label}
+                      </option>
+                    ))}
+                  </Select>
+                </div>
+                <div>
+                  <Label htmlFor="business_name">Business name</Label>
+                  <Input id="business_name" type="text" name="business_name" placeholder="Optional" autoComplete="organization" />
                 </div>
               </div>
 
