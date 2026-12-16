@@ -2,11 +2,14 @@
  * Server-side link to the Devsinn Team Portal (team-devsinn-backend), where every DigiNizam
  * lead is saved under Admin → Contact Submissions (website "DigiNizam").
  *
- * Env (server only, set on Vercel):
- *  - TEAM_PORTAL_API_URL: the portal backend host, e.g. http://158.220.116.136:3001. A trailing
- *    /api is optional. Leads are not saved to the portal while it is unset.
- *  - TEAM_PORTAL_PROXY_SECRET (optional): the backend's NEST_PROXY_SECRET, so the backend trusts
- *    the visitor IP this site forwards and rate-limits each visitor separately.
+ * Env (server only; on the VPS in .env.production.local):
+ *  - TEAM_PORTAL_API_URL: the portal backend host, e.g. http://127.0.0.1:3001 on the same server.
+ *    A trailing /api is optional. Leads are not saved to the portal while it is unset.
+ *  - TEAM_PORTAL_PROXY_SECRET: the backend's NEST_PROXY_SECRET. With it the backend trusts the
+ *    visitor IP this site forwards and rate-limits each visitor separately (30 messages an hour);
+ *    without it every DigiNizam visitor shares one limit.
+ *  - CLIENT_IP_HEADER: the request header the reverse proxy overwrites with the visitor's address,
+ *    e.g. x-real-ip behind nginx (`proxy_set_header X-Real-IP $remote_addr;`). Not needed on Vercel.
  */
 
 export type LeadForm = "contact" | "demo";
@@ -96,10 +99,21 @@ export function buildPortalPayload(input: unknown): { ok: true; body: Record<str
   return { ok: true, body };
 }
 
-/** The visitor IP as Vercel saw it (never a header the browser set itself). */
+/**
+ * The visitor IP as the edge in front of this site saw it, never a header the browser set itself
+ * (same rule as the Team Portal's own proxy):
+ *  - CLIENT_IP_HEADER set (self-hosted behind nginx): that header, which the proxy overwrites.
+ *  - On Vercel: x-vercel-forwarded-for / x-real-ip, which Vercel overwrites.
+ * Without either there is no trusted source and nothing is forwarded.
+ */
 export function trustedClientIp(headers: Headers): string | null {
-  if (!process.env.VERCEL) return null;
-  const candidate =
-    headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip")?.trim() || "";
+  let candidate = "";
+  const configured = (process.env.CLIENT_IP_HEADER || "").trim().toLowerCase();
+  if (configured) {
+    candidate = headers.get(configured)?.split(",")[0]?.trim() || "";
+  } else if (process.env.VERCEL) {
+    candidate =
+      headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip")?.trim() || "";
+  }
   return /^[0-9a-fA-F:.]{2,45}$/.test(candidate) ? candidate : null;
 }
